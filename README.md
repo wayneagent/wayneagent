@@ -18,13 +18,13 @@ I turn about 20 sets of business data into clear dashboards that directors use e
 
 | Project | Company | Result |
 |:--|:--|:--|
-| [Supplier sales dashboards](https://wayneagent.github.io/wayneagent/#work-1) | Bách Hóa Xanh | ~1 day of manual reporting saved every month · 0 errors across 271,654 orders checked |
-| [New product rollout tracker](https://wayneagent.github.io/wayneagent/#work-2) | Bách Hóa Xanh | 4–6 h of Excel work removed every week · 740 products tracked every morning |
-| [Delivery quality](https://wayneagent.github.io/wayneagent/#more) | Bách Hóa Xanh | Studied 644,593 home deliveries: 9.7% arrived short · The warehouse shipped 96.2% in full, so the problem starts in stores |
-| [Marketplace research](https://wayneagent.github.io/wayneagent/#more) | ABA Global Trading | About 1,100 products collected every week · Collection pauses itself if key data goes missing |
-| [Daily order downloads](https://wayneagent.github.io/wayneagent/#more) | ABA Global Trading | Fully automatic with n8n · 2–3 hours saved every day |
-| [Invoice matching](https://wayneagent.github.io/wayneagent/#more) | ABA Global Trading | Automatic weekly downloads in Python · 1–2 days saved every month |
-| [Data health-check app](https://wayneagent.github.io/wayneagent/#more) | Personal project | 12.5 million rows checked in 32 seconds |
+| [Supplier sales dashboards](https://wayneagent.github.io/wayneagent/#work/1) | Bách Hóa Xanh | ~1 day of manual reporting saved every month · 0 errors across 271,654 orders checked |
+| [New product rollout tracker](https://wayneagent.github.io/wayneagent/#work/2) | Bách Hóa Xanh | 4–6 h of Excel work removed every week · 740 products tracked every morning |
+| [Delivery quality](https://wayneagent.github.io/wayneagent/#work/3) | Bách Hóa Xanh | Studied 644,593 home deliveries: 9.7% arrived short · The warehouse shipped 96.2% in full, so the problem starts in stores |
+| [Marketplace research](https://wayneagent.github.io/wayneagent/#work/4) | ABA Global Trading | About 1,100 products collected every week · Collection pauses itself if key data goes missing |
+| [Daily order downloads](https://wayneagent.github.io/wayneagent/#work/5) | ABA Global Trading | Fully automatic with n8n · 2–3 hours saved every day |
+| [Invoice matching](https://wayneagent.github.io/wayneagent/#work/6) | ABA Global Trading | Automatic weekly downloads in Python · 1–2 days saved every month |
+| [Data health-check app](https://wayneagent.github.io/wayneagent/#work/7) | Personal project | 12.5 million rows checked in 32 seconds |
 
 **Sample build:** [working demo of the supplier dashboards](https://wayneagent.github.io/wayneagent/demo/) (made-up data)
 
