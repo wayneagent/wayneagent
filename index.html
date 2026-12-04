@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wayne — Analytics Engineer</title>
-<meta name="description" content="Wayne, Analytics Engineer. From raw data to the director&#x27;s dashboard: end to end, on my own.">
+<title>Wayne — Data Analyst</title>
+<meta name="description" content="Wayne, Data Analyst. From raw data to the director&#x27;s dashboard: end to end, on my own.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -36,6 +36,7 @@ nav a[aria-current="page"]{background:var(--g);border-color:var(--ink);box-shado
 .icons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .btn.ico{padding:9px 0}
 .btn.cv{background:var(--ink);color:var(--w)}
+.side .btn.cv{white-space:nowrap;font-size:14.5px;padding:9px 10px}
 .btn.cv:hover{background:var(--gd)}
 .btn.cv.soon{background:var(--w);color:var(--muted);border-style:dashed;box-shadow:none;cursor:default;transform:none}
 .btn i{font-size:19px}
@@ -56,6 +57,9 @@ h1{font-size:clamp(44px,10vh,96px);line-height:.95;margin:0;font-weight:800;lett
 h1 span{display:block;color:var(--gd)}
 .value{font-size:clamp(18px,3.3vh,30px);font-weight:700;line-height:1.3;max-width:34ch;margin:0}
 .value em{font-style:normal;background:var(--hl);border:2px solid var(--ink);border-radius:8px;padding:0 6px}
+.about{list-style:none;margin:-4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.about li{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;background:var(--w);padding:3px 12px;font-size:clamp(12px,1.7vh,14px);font-weight:700}
+.about i{font-size:16px}
 .panel{background:var(--w);border:var(--b);border-radius:18px;box-shadow:var(--sh);padding:clamp(12px,2vh,20px)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .kpi{border:var(--b);border-radius:14px;box-shadow:var(--sh2);padding:clamp(10px,1.6vh,14px);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;transition:transform .12s,box-shadow .12s}
@@ -143,6 +147,7 @@ tbody tr:hover{background:#F3F8F4}
  h1{font-size:clamp(32px,10vw,44px)}
  .value{font-size:clamp(16px,4.6vw,19px);line-height:1.4}
  .value em{border-width:1.5px;padding:0 4px}
+ .about{gap:6px;margin:0}.about li{font-size:11.5px;padding:2px 9px}.about i{font-size:13px}
  .panel{padding:12px;border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
  .kpis{grid-template-columns:1fr 1fr;gap:10px}
  .kpi{grid-template-columns:1fr;gap:1px;padding:8px 10px;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
@@ -151,6 +156,7 @@ tbody tr:hover{background:#F3F8F4}
  .kpi .v{font-size:clamp(17px,5vw,20px)}
  .kpi .pill{font-size:10.5px;padding:1px 7px;margin-top:4px;white-space:normal;line-height:1.3}
  .cta{gap:10px}.cta .btn{padding:8px 12px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+ .hero .cta{display:none}
  .steps{grid-template-columns:1fr 1fr;gap:8px}
  .step{padding:8px 10px;border-radius:12px;box-shadow:3px 3px 0 var(--ink);justify-content:flex-start}
  .step::after{display:none!important}
@@ -191,7 +197,7 @@ tbody tr:hover{background:#F3F8F4}
 <body>
 <div class="app">
 <aside class="side">
-<div class="brand"><b>Wayne</b><span>Analytics Engineer</span></div>
+<div class="brand"><b>Wayne</b><span>Data Analyst</span></div>
 <nav aria-label="Pages">
 <a href="#overview"><span class="k">01</span>Overview</a>
 <a href="#how"><span class="k">02</span>How I work</a>
@@ -212,13 +218,14 @@ tbody tr:hover{background:#F3F8F4}
 <section class="page" id="overview" data-title="Overview">
 <div class="bar-top"><h2>Overview</h2><div class="pager"><button type="button" data-go="prev" aria-label="Previous page"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><span>01 / 07</span><button type="button" data-go="next" aria-label="Next page"><i class="ti ti-arrow-right" aria-hidden="true"></i></button></div></div>
 <div class="hero">
-<h1>Wayne<span>Analytics Engineer</span></h1>
+<h1>Wayne<span>Data Analyst</span></h1>
 <p class="value">From raw data to the director's dashboard: <em>end to end, on my own.</em></p>
+<ul class="about"><li><i class="ti ti-briefcase" aria-hidden="true"></i>Data Analyst · under 2 years</li><li><i class="ti ti-building-store" aria-hidden="true"></i>Grocery retail · FMCG · e-commerce</li><li><i class="ti ti-map-pin" aria-hidden="true"></i>Vietnam</li></ul>
 <div class="panel"><div class="kpis">
-<div class="kpi bg-g"><i class="ti ti-building-store" aria-hidden="true"></i><div><div class="lb">Serves</div><div class="v">4 FMCG brands</div></div><span class="pill">major brands in Vietnam</span></div>
-<div class="kpi bg-y"><i class="ti ti-clock-hour-4" aria-hidden="true"></i><div><div class="lb">Manual work removed</div><div class="v">300+ h/yr</div></div><span class="pill">across 2 projects</span></div>
+<div class="kpi bg-g"><i class="ti ti-building-store" aria-hidden="true"></i><div><div class="lb">My dashboards serve</div><div class="v">4 FMCG brands</div></div><span class="pill">major brands in Vietnam</span></div>
+<div class="kpi bg-y"><i class="ti ti-clock-hour-4" aria-hidden="true"></i><div><div class="lb">Manual work I automated</div><div class="v">300+ h/yr</div></div><span class="pill">across 2 projects</span></div>
 <div class="kpi bg-p"><i class="ti ti-rocket" aria-hidden="true"></i><div><div class="lb">Request to launch</div><div class="v">&lt; 2 weeks</div></div><span class="pill">per featured project</span></div>
-<div class="kpi bg-m"><i class="ti ti-database" aria-hidden="true"></i><div><div class="lb">Orders analysed</div><div class="v">644,593</div></div><span class="pill">in one study</span></div>
+<div class="kpi bg-m"><i class="ti ti-database" aria-hidden="true"></i><div><div class="lb">Orders I analysed</div><div class="v">644,593</div></div><span class="pill">to find where deliveries go short</span></div>
 </div></div>
 <div class="cta"><a class="btn g" href="#featured-1">See featured project <i class="ti ti-arrow-right" aria-hidden="true"></i></a><a class="btn" href="#how">How I work</a></div>
 </div>
@@ -244,12 +251,12 @@ tbody tr:hover{background:#F3F8F4}
 <section class="page" id="featured-1" data-title="Supplier sales dashboards">
 <div class="bar-top"><h2>Featured project <small>01 of 2</small></h2><div class="pager"><button type="button" data-go="prev" aria-label="Previous page"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><span>03 / 07</span><button type="button" data-go="next" aria-label="Next page"><i class="ti ti-arrow-right" aria-hidden="true"></i></button></div></div>
 <article class="feat">
-<header class="feat-head bg-g"><h3>Supplier sales dashboards</h3><p>Serves 4 major FMCG brands in Vietnam</p></header>
+<header class="feat-head bg-g"><h3>Supplier sales dashboards</h3><p>Built for 4 major FMCG brands in Vietnam</p></header>
 <div class="feat-body">
-<div><p class="lbl">The problem</p><p>Each brand&#x27;s online sales report was a separate project, exported and merged by hand in Excel every day. The way numbers were counted drifted from brand to brand, and nothing checked them.</p><p class="lbl">What I built, end to end</p><p>One automated system that refreshes daily and gives each brand its own private dashboard: sales, orders, the shopper journey from product view to purchase, and new vs. returning customers.</p></div>
-<div><p class="lbl">Results</p><div class="res-grid"><div class="mini"><div class="v">~1 day</div><div class="l">of work saved every month</div></div><div class="mini"><div class="v">4 → 1</div><div class="l">separate reports into one system</div></div><div class="mini"><div class="v">0</div><div class="l">errors across 271,654 orders checked</div></div><div class="mini"><div class="v">&lt; 2 weeks</div><div class="l">from request to launch</div></div></div></div>
+<div><p class="lbl">The problem</p><p>Each brand&#x27;s online sales report was a separate project, exported and merged by hand in Excel every day. The way numbers were counted drifted from brand to brand, and nothing checked them.</p><p class="lbl">What I built, end to end</p><p>I designed and built one automated system that refreshes daily and gives each brand its own private dashboard: sales, orders, the shopper journey from product view to purchase, and new vs. returning customers.</p></div>
+<div><p class="lbl">Results</p><div class="res-grid"><div class="mini"><div class="v">~1 day</div><div class="l">of manual reporting I automated each month</div></div><div class="mini"><div class="v">4 → 1</div><div class="l">separate reports into one system</div></div><div class="mini"><div class="v">0</div><div class="l">errors across 271,654 orders checked</div></div><div class="mini"><div class="v">&lt; 2 weeks</div><div class="l">from request to launch</div></div></div></div>
 </div>
-<div class="insight"><i class="ti ti-bulb" aria-hidden="true"></i><div><p class="lbl">Insight that changed a decision</p><p>One brand saw product views fall <b class="num">37%</b> and add-to-cart fall <b class="num">39%</b>, while orders rose <b class="num">8%</b>. The problem was traffic, not conversion, so the team pushed visibility instead of cutting prices.</p></div></div>
+<div class="insight"><i class="ti ti-bulb" aria-hidden="true"></i><div><p class="lbl">Insight I surfaced</p><p>My dashboard showed one brand&#x27;s product views down <b class="num">37%</b> and add-to-cart down <b class="num">39%</b>, while orders rose <b class="num">8%</b>. I read it as a traffic problem, not a conversion problem, and recommended pushing visibility instead of cutting prices.</p></div></div>
 <div class="flow"><p class="lbl">How it's built</p><ol><li><b>Sources</b><small>POS orders · GA4 events · product lists</small></li><li><b>Daily load</b><small>Parquet by day, customer details removed</small></li><li><b>Model</b><small>dbt: bronze → silver → gold</small></li><li><b>Check</b><small>62 independent re-checks + brand isolation</small></li><li><b>Publish</b><small>4 private pages · ~10 s each</small></li></ol></div>
 </article>
 </section>
@@ -259,10 +266,10 @@ tbody tr:hover{background:#F3F8F4}
 <article class="feat">
 <header class="feat-head bg-p"><h3>New product rollout tracker</h3><p>Used by the commercial directors</p></header>
 <div class="feat-body">
-<div><p class="lbl">The problem</p><p>740 new shop-in-shop products were followed across 3 separate Excel files that kept crashing. Updating them took 4–6 hours a week, and no one could see which items were stuck.</p><p class="lbl">What I built, end to end</p><p>One dashboard that shows where every product stands (no purchase order, waiting for supplier, in warehouse, on the way, live online) and flags the ones that are stuck. Yesterday&#x27;s data is ready every morning.</p></div>
-<div><p class="lbl">Results</p><div class="res-grid"><div class="mini"><div class="v">4–6 h</div><div class="l">of manual work removed every week</div></div><div class="mini"><div class="v">3 → 1</div><div class="l">crashing files into one dashboard</div></div><div class="mini"><div class="v">81.4% → 86.1%</div><div class="l">products live online, above the 85% target</div></div><div class="mini"><div class="v">&lt; 2 weeks</div><div class="l">from request to launch</div></div></div></div>
+<div><p class="lbl">The problem</p><p>740 new shop-in-shop products were followed across 3 separate Excel files that kept crashing. Updating them took 4–6 hours a week, and no one could see which items were stuck.</p><p class="lbl">What I built, end to end</p><p>I built one dashboard that shows where every product stands (no purchase order, waiting for supplier, in warehouse, on the way, live online) and flags the ones that are stuck. Yesterday&#x27;s data is ready every morning. During the rollout, products live online rose from 81.4% to 86.1% (target 85%), tracked daily on this dashboard.</p></div>
+<div><p class="lbl">Results</p><div class="res-grid"><div class="mini"><div class="v">4–6 h</div><div class="l">of manual work removed every week</div></div><div class="mini"><div class="v">3 → 1</div><div class="l">crashing files into one dashboard</div></div><div class="mini"><div class="v">740</div><div class="l">products tracked every morning</div></div><div class="mini"><div class="v">&lt; 2 weeks</div><div class="l">from request to launch</div></div></div></div>
 </div>
-<div class="insight"><i class="ti ti-bulb" aria-hidden="true"></i><div><p class="lbl">Insight that changed a decision</p><p>At one snapshot the tracker flagged <b class="num">67</b> products with no purchase order and <b class="num">21</b> waiting on suppliers, so buyers knew exactly which items to chase.</p></div></div>
+<div class="insight"><i class="ti ti-bulb" aria-hidden="true"></i><div><p class="lbl">Insight I surfaced</p><p>At one snapshot my tracker flagged <b class="num">67</b> products with no purchase order and <b class="num">21</b> waiting on suppliers, giving buyers a ready-made chase list.</p></div></div>
 <div class="flow"><p class="lbl">How it's built</p><ol><li><b>Sources</b><small>Store stock · transfer requests · supplier orders</small></li><li><b>Collect</b><small>Automated report downloads</small></li><li><b>Model</b><small>Parquet + DuckDB, star schema → one big table</small></li><li><b>Check</b><small>Automated quality gate before each update</small></li><li><b>Publish</b><small>One offline HTML dashboard</small></li></ol></div>
 </article>
 </section>
@@ -274,9 +281,9 @@ tbody tr:hover{background:#F3F8F4}
 <table class="more">
 <thead><tr><th>Project</th><th>Problem</th><th>Results</th></tr></thead>
 <tbody>
-<tr><td data-label="Project"><strong>Delivery quality</strong></td><td data-label="Problem">Orders reached customers with items missing, and no one knew where.</td><td data-label="Results"><ul class="res"><li><b class="num">9.7%</b> of 644,593 orders arrived short</li><li>Warehouse shipped <b class="num">96.2%</b> in full, so the fix is in stores</li><li><b class="num">+24%</b> hidden short orders brought into the KPI</li></ul></td></tr>
-<tr><td data-label="Project"><strong>Marketplace research</strong></td><td data-label="Problem">Choosing products to sell meant browsing 4 marketplaces by hand.</td><td data-label="Results"><ul class="res"><li><b class="num">~1,000</b> products collected in 1–2 minutes</li><li><b class="num">4</b> marketplaces in <b class="num">1</b> comparable format</li></ul></td></tr>
-<tr><td data-label="Project"><strong>Data health-check app</strong></td><td data-label="Problem">Raw files were checked in Excel, which stops at about 1 million rows.</td><td data-label="Results"><ul class="res"><li><b class="num">12.5M</b> rows checked in <b class="num">32 s</b></li><li>Up to <b class="num">84%</b> faster than the first version</li></ul></td></tr>
+<tr><td data-label="Project"><strong>Delivery quality</strong></td><td data-label="Problem">Orders reached customers with items missing, and no one knew where.</td><td data-label="Results"><ul class="res"><li>I analysed <b class="num">644,593</b> orders: <b class="num">9.7%</b> arrived short</li><li>I traced the cause to stores: the warehouse shipped <b class="num">96.2%</b> in full</li><li>My KPI proposal adds pickup orders: <b class="num">~24%</b> more short orders visible</li></ul></td></tr>
+<tr><td data-label="Project"><strong>Marketplace research</strong></td><td data-label="Problem">Choosing products to sell meant browsing 4 marketplaces by hand.</td><td data-label="Results"><ul class="res"><li>My tools collect <b class="num">~1,000</b> products in 1–2 minutes</li><li><b class="num">4</b> marketplaces in <b class="num">1</b> comparable format</li></ul></td></tr>
+<tr><td data-label="Project"><strong>Data health-check app</strong></td><td data-label="Problem">Raw files were checked in Excel, which stops at about 1 million rows.</td><td data-label="Results"><ul class="res"><li>My app checks <b class="num">12.5M</b> rows in <b class="num">32 s</b></li><li>I made it up to <b class="num">84%</b> faster than the first version</li></ul></td></tr>
 </tbody>
 </table>
 </div>
@@ -305,7 +312,7 @@ tbody tr:hover{background:#F3F8F4}
 <div class="bar-top"><h2>Contact</h2><div class="pager"><button type="button" data-go="prev" aria-label="Previous page"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><span>07 / 07</span><button type="button" data-go="next" aria-label="Next page"><i class="ti ti-arrow-right" aria-hidden="true"></i></button></div></div>
 <div class="panel contact">
 <h3>Let's talk</h3>
-<p>Open to Analytics Engineer and data roles. I take a business question all the way to a dashboard people use every day.</p>
+<p>Open to Data Analyst and Analytics Engineer roles. I take a business question all the way to a dashboard people use every day.</p>
 <div class="cta"><a class="btn cv" data-cv href="assets/Wayne_CV.pdf" download="Wayne_CV.pdf"><i class="ti ti-file-download" aria-hidden="true"></i><span>Download CV</span></a><a class="btn g" href="https://www.linkedin.com/in/ngo-wang-1a2267427" target="_blank" rel="noopener"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a><a class="btn y" href="https://zalo.me/0326072629" target="_blank" rel="noopener"><i class="ti ti-message-circle" aria-hidden="true"></i>Zalo · 0326 072 629</a><a class="btn" href="https://github.com/wayneagent" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a></div>
 <p class="note">Project code is private · company and brand names are anonymised</p>
 </div>
