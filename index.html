@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayne — data portfolio</title>
+<meta name="description" content="Wayne: Data Analyst building data pipelines for retail and e-commerce operations.">
+<style>
+:root{--bg:#fff;--ink:#111;--muted:#6b6b6b;--faint:#9a9a9a;--line:#dcdcdc;--soft:#f4f4f4;--accent:#1f5fff;--accent-soft:#eef3ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#ececec;--muted:#9b9b9b;--faint:#6f6f6f;--line:#2b2b2b;--soft:#171717;--accent:#6b93ff;--accent-soft:#141d33}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 28px 40px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:13px;color:var(--muted)}
+header b{color:var(--ink);font-weight:500}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:28px}
+.stage{position:sticky;top:28px}
+svg{width:100%;height:auto;display:block}
+.node{cursor:pointer;outline:none}
+.node .box{fill:var(--bg);stroke:var(--line);stroke-width:1;transition:stroke .15s}
+.node .head{fill:var(--soft)}
+.node .title{font:500 14px var(--mono);fill:var(--ink)}
+.node .row{font:12px var(--mono);fill:var(--muted)}
+.node .key{fill:var(--faint)}
+.node:hover .box,.node:focus-visible .box{stroke:var(--ink)}
+.node.on .box{stroke:var(--accent);stroke-width:1.6}
+.node.on .head{fill:var(--accent-soft)}
+.node.on .title{fill:var(--accent)}
+.edge{stroke:var(--line);stroke-width:1;transition:stroke .15s}
+.edge.on{stroke:var(--accent);stroke-width:1.4}
+.fk{font:11px var(--mono);fill:var(--faint)}
+.fk.on{fill:var(--accent)}
+.hint{font:12px var(--mono);color:var(--faint);margin-top:10px;text-align:center}
+.panel{border-left:1px solid var(--line);padding-left:32px;min-height:60vh}
+.crumb{font:12px var(--mono);color:var(--faint);margin:0 0 10px}
+.panel h1{font-size:26px;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
+.lede{font-size:16px;line-height:1.6;color:var(--muted);margin:0 0 26px;max-width:46ch}
+.rule{display:grid;grid-template-columns:22px 1fr;gap:4px 8px;margin:0 0 14px;font-size:14px;line-height:1.5}
+.rule span{font:12px var(--mono);color:var(--accent);padding-top:2px}
+.rule p{margin:0}.rule small{display:block;color:var(--muted);font-size:13px}
+.group{font:12px var(--mono);color:var(--faint);margin:22px 0 8px;text-transform:lowercase}
+.case{border-top:1px solid var(--line)}
+.case button{all:unset;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;width:100%;padding:14px 0}
+.case button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.case .n{font:12px var(--mono);color:var(--faint)}
+.case .t{font-size:15px;font-weight:500}
+.case .big{font:500 20px var(--mono);color:var(--ink);text-align:right;white-space:nowrap}
+.case.open .big{color:var(--accent)}
+.case .body{display:none;padding:0 0 18px 38px}
+.case.open .body{display:block}
+.case .lbl{font-size:13px;color:var(--muted);margin:-6px 0 14px}
+.star{display:grid;grid-template-columns:18px 1fr;gap:6px 10px;font-size:14px;line-height:1.5;margin:0}
+.star dt{font:500 12px var(--mono);color:var(--accent);padding-top:2px}
+.star dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 7px}
+.layer{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.layer>span{font:12px var(--mono);color:var(--faint)}
+.layer .chips{margin:0}
+.dom{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.dom span{font:12px var(--mono);color:var(--muted)}
+.dom a{font:12px var(--mono)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{font:500 14px var(--sans);border:1px solid var(--ink);color:var(--ink);border-radius:6px;padding:10px 16px}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.btn.primary:hover{background:var(--accent);color:#fff}
+footer{margin-top:40px;font:12px var(--mono);color:var(--faint);display:flex;justify-content:space-between}
+@media (max-width:860px){main{grid-template-columns:1fr;gap:20px}.stage{position:static}.panel{border-left:0;border-top:1px solid var(--line);padding:24px 0 0;min-height:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span><b>wayne</b> / portfolio</span><span>star schema · v1</span></header>
+<main>
+<div class="stage">
+<svg viewBox="0 0 640 520" role="img" aria-labelledby="svgt">
+<title id="svgt">Star schema with fact_wayne at the centre and four dimensions: projects, stack, domain and contact.</title>
+<g id="edges">
+<line class="edge" data-d="dim_stack" x1="245" y1="232" x2="170" y2="150"/>
+<line class="edge" data-d="dim_projects" x1="395" y1="232" x2="470" y2="150"/>
+<line class="edge" data-d="dim_domain" x1="245" y1="300" x2="170" y2="370"/>
+<line class="edge" data-d="dim_contact" x1="395" y1="300" x2="470" y2="370"/>
+<text class="fk" data-d="dim_stack" x="150" y="206">stack_key</text>
+<text class="fk" data-d="dim_projects" x="430" y="206">project_key</text>
+<text class="fk" data-d="dim_domain" x="146" y="322">domain_key</text>
+<text class="fk" data-d="dim_contact" x="428" y="322">contact_key</text>
+</g>
+<g class="node" data-d="fact_wayne" tabindex="0" role="button" aria-label="fact_wayne: about Wayne">
+<rect class="box" x="225" y="200" width="190" height="122" rx="6"/>
+<path class="head" d="M225 206a6 6 0 0 1 6-6h178a6 6 0 0 1 6 6v24H225z"/>
+<text class="title" x="239" y="220">fact_wayne</text>
+<text class="row" x="239" y="250"><tspan class="key">role </tspan>data_analyst</text>
+<text class="row" x="239" y="270"><tspan class="key">next </tspan>data_engineer</text>
+<text class="row" x="239" y="290"><tspan class="key">exp  </tspan>&lt; 2 yrs</text>
+<text class="row" x="239" y="310"><tspan class="key">ships</tspan> 11 repos</text>
+</g>
+<g class="node" data-d="dim_stack" tabindex="0" role="button" aria-label="dim_stack: tools and technologies">
+<rect class="box" x="30" y="60" width="170" height="92" rx="6"/>
+<path class="head" d="M30 66a6 6 0 0 1 6-6h158a6 6 0 0 1 6 6v24H30z"/>
+<text class="title" x="44" y="80">dim_stack</text>
+<text class="row" x="44" y="110">python · sql</text>
+<text class="row" x="44" y="130">duckdb · dbt</text>
+</g>
+<g class="node" data-d="dim_projects" tabindex="0" role="button" aria-label="dim_projects: seven case studies">
+<rect class="box" x="440" y="60" width="170" height="92" rx="6"/>
+<path class="head" d="M440 66a6 6 0 0 1 6-6h158a6 6 0 0 1 6 6v24H440z"/>
+<text class="title" x="454" y="80">dim_projects</text>
+<text class="row" x="454" y="110">7 cases</text>
+<text class="row" x="454" y="130">STAR format</text>
+</g>
+<g class="node" data-d="dim_domain" tabindex="0" role="button" aria-label="dim_domain: business domains">
+<rect class="box" x="30" y="368" width="170" height="92" rx="6"/>
+<path class="head" d="M30 374a6 6 0 0 1 6-6h158a6 6 0 0 1 6 6v24H30z"/>
+<text class="title" x="44" y="388">dim_domain</text>
+<text class="row" x="44" y="418">retail ops</text>
+<text class="row" x="44" y="438">e-commerce</text>
+</g>
+<g class="node" data-d="dim_contact" tabindex="0" role="button" aria-label="dim_contact: LinkedIn and CV">
+<rect class="box" x="440" y="368" width="170" height="92" rx="6"/>
+<path class="head" d="M440 374a6 6 0 0 1 6-6h158a6 6 0 0 1 6 6v24H440z"/>
+<text class="title" x="454" y="388">dim_contact</text>
+<text class="row" x="454" y="418">linkedin</text>
+<text class="row" x="454" y="438">cv.pdf</text>
+</g>
+</svg>
+<p class="hint">select a table</p>
+</div>
+<section class="panel" id="panel" aria-live="polite"></section>
+</main>
+<footer><span>no company data shown · names anonymised</span><span><a href="https://github.com/wayneagent">github.com/wayneagent</a></span></footer>
+</div>
+
+<script>
+const LINKEDIN_URL = "";
+const CV_URL = "";
+const GITHUB_URL = "https://github.com/wayneagent";
+
+const CASES = [
+  {group:"retail data platform", n:"01", t:"Supplier dashboards", big:"0", lbl:"KPI variance across 271,654 reconciled orders",
+   s:"Each supplier's online dashboard was its own project, rebuilt by hand in Excel.",
+   tk:"Serve four FMCG suppliers from one codebase, each seeing only its own data.",
+   a:"POS + GA4 → daily Parquet → dbt bronze / silver / gold → one shared template.",
+   r:"62 independent cross-checks gate every release; a deploy takes about 10 seconds.",
+   stack:["Python","DuckDB","dbt","GA4","Cloudflare Workers"]},
+  {group:"retail data platform", n:"02", t:"Supply-chain tracker", big:"16/16", lbl:"data-quality checks pass before every release",
+   s:"A shop-in-shop rollout was tracked in Excel files too large to open.",
+   tk:"Show leadership where every listed SKU sits across five supply-chain stages.",
+   a:"Medallion pipeline on Parquet + DuckDB, star schema into one big table.",
+   r:"About 900 SKUs followed from hub to purchase order in one offline dashboard.",
+   stack:["Python","DuckDB","Parquet","Playwright","Kimball"]},
+  {group:"retail data platform", n:"03", t:"Delivery quality", big:"170", lbl:"metrics per store, packed into one offline HTML file",
+   s:"The delivery team had no independent view of short-shipped or late orders.",
+   tk:"Break shortages down by region, area manager and store; audit hub-to-store transfers.",
+   a:"Parsed a ~1 GB export sheet by sheet in parallel; galaxy schema with three facts.",
+   r:"Three dashboards with store-level drill-down; personal-data columns blocked before deploy.",
+   stack:["Python","DuckDB","Pandas","Parquet"]},
+  {group:"market data", n:"04", t:"Marketplace research crawlers", big:"4", lbl:"marketplaces in one comparable snapshot format",
+   s:"Product sourcing relied on browsing marketplace listings by hand.",
+   tk:"Turn Shopee, Lazada, TikTok Shop and Amazon into dated, comparable snapshots.",
+   a:"One layered layout per platform: config-driven scope, immutable raw JSON, parsers, Excel output.",
+   r:"About 1,000 products in 1–2 minutes; reviewer personal data dropped before disk.",
+   stack:["Python","Playwright","YAML config","pytest"]},
+  {group:"tools", n:"05", t:"Data Profiler", big:"32 s", lbl:"to compile and profile a 3.4 GB, 12.5M-row CSV",
+   s:"Raw files were inspected in Excel before modeling: slow, with blind spots.",
+   tk:"Profile, find the grain and check a Kimball model on files larger than RAM.",
+   a:"Desktop app on DuckDB: Parquet compile, three-pass profiling, sketches above 20M rows.",
+   r:"Down from 51 s; surfaced padded product codes that silently broke joins.",
+   stack:["Python","DuckDB","CustomTkinter","pytest"]},
+  {group:"tools", n:"06", t:"VAT invoice automation", big:"< 2 s", lbl:"per download batch, versus 30+ s by hand",
+   s:"Accountants pulled VAT invoices by hand: 31 days per query, three invoice types.",
+   tk:"Keep one deduplicated master ledger current without manual downloads.",
+   a:"Session reuse, date-range chunking, direct export with UI fallback, key-based dedup.",
+   r:"Thousands of invoices a month merged into master workbooks, no re-keying.",
+   stack:["Python","Playwright","Pandas"]},
+  {group:"tools", n:"07", t:"Meeting copilot", big:"< 15 ms", lbl:"to match a speaker's voice on a laptop CPU",
+   s:"Meeting minutes were typed and filed by hand after every call.",
+   tk:"Record, transcribe, name the speakers and file the minutes automatically.",
+   a:"Dual-channel capture, local voice embeddings in SQLite, Gemini transcription, FastAPI + PWA.",
+   r:"A dated Drive folder and formatted Google Doc for every meeting.",
+   stack:["Python","FastAPI","SQLite","Gemini API"]}
+];
+
+const STACK = [
+  ["ingest",["Playwright","GA4 exports","Excel / CSV at scale"]],
+  ["store",["Parquet","DuckDB","SQLite"]],
+  ["model",["SQL","dbt","Kimball star / galaxy","medallion layers"]],
+  ["orchestrate",["Dagster","YAML pipeline contracts"]],
+  ["serve",["HTML / JS dashboards","Cloudflare Workers","FastAPI"]],
+  ["quality",["pytest","dbt tests","Ruff","pre-commit","GitHub Actions"]]
+];
+
+const DOMAINS = [
+  ["Supplier and online sales analytics",["01"]],
+  ["Supply chain: hub → DC → store",["02","03"]],
+  ["Last-mile delivery quality",["03"]],
+  ["Marketplace research",["04"]],
+  ["Finance operations",["06"]],
+  ["Analytics tooling",["05","07"]]
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const contactButtons = () => {
+  const out = [];
+  if (LINKEDIN_URL) out.push(`<a class="btn primary" href="${LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a>`);
+  if (CV_URL) out.push(`<a class="btn" href="${CV_URL}" download>Download CV</a>`);
+  out.push(`<a class="btn${out.length ? "" : " primary"}" href="${GITHUB_URL}" target="_blank" rel="noopener">GitHub</a>`);
+  return out.join("");
+};
+const chips = xs => `<div class="chips">${xs.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>`;
+
+const VIEWS = {
+  fact_wayne: () => `
+    <p class="crumb">select * from fact_wayne</p>
+    <h1>Wayne</h1>
+    <p class="lede">Data Analyst, under two years in, building the data pipelines behind retail and e-commerce operations.</p>
+    <div class="rule"><span>01</span><p>Recompute before publish<small>Every dashboard is checked against an independent calculation before it ships.</small></p></div>
+    <div class="rule"><span>02</span><p>Personal data never lands<small>Names, phones and addresses are dropped at ingestion.</small></p></div>
+    <div class="rule"><span>03</span><p>One template, many clients<small>Differences live in config, not in copied code.</small></p></div>`,
+  dim_projects: () => {
+    let html = `<p class="crumb">select * from dim_projects</p><h1>7 cases</h1><p class="lede">Situation, task, action, result. One line each.</p>`;
+    let g = "";
+    CASES.forEach((c, i) => {
+      if (c.group !== g) { g = c.group; html += `<p class="group">${esc(g)}</p>`; }
+      html += `<div class="case" id="case-${c.n}">
+        <button aria-expanded="false" data-i="${i}"><span class="n">${c.n}</span><span class="t">${esc(c.t)}</span><span class="big">${esc(c.big)}</span></button>
+        <div class="body"><p class="lbl">${esc(c.big)} — ${esc(c.lbl)}</p>
+        <dl class="star"><dt>S</dt><dd>${esc(c.s)}</dd><dt>T</dt><dd>${esc(c.tk)}</dd><dt>A</dt><dd>${esc(c.a)}</dd><dt>R</dt><dd>${esc(c.r)}</dd></dl>
+        ${chips(c.stack)}</div></div>`;
+    });
+    return html;
+  },
+  dim_stack: () => `<p class="crumb">select * from dim_stack</p><h1>Stack</h1><p class="lede">Grouped by where it sits in the pipeline.</p>` +
+    STACK.map(([k, xs]) => `<div class="layer"><span>${k}</span>${chips(xs)}</div>`).join(""),
+  dim_domain: () => `<p class="crumb">select * from dim_domain</p><h1>Domains</h1><p class="lede">Where the data comes from, and which cases touch it.</p>` +
+    DOMAINS.map(([d, ns]) => `<div class="dom">${esc(d)}<span>${ns.map(n => `<a href="#dim_projects/${n}">${n}</a>`).join(" · ")}</span></div>`).join(""),
+  dim_contact: () => `<p class="crumb">select * from dim_contact</p><h1>Contact</h1><p class="lede">Open to a conversation about data engineering work.</p>
+    <div class="btns">${contactButtons()}</div>`
+};
+
+const panel = document.getElementById("panel");
+const nodes = [...document.querySelectorAll(".node")];
+
+function openCase(n) {
+  const el = document.getElementById("case-" + n);
+  if (!el) return;
+  el.classList.add("open");
+  el.querySelector("button").setAttribute("aria-expanded", "true");
+  el.scrollIntoView({block: "nearest"});
+}
+
+function show(hash) {
+  const [d, n] = (hash || "fact_wayne").split("/");
+  const key = VIEWS[d] ? d : "fact_wayne";
+  panel.innerHTML = VIEWS[key]();
+  nodes.forEach(el => el.classList.toggle("on", el.dataset.d === key));
+  document.querySelectorAll(".edge,.fk").forEach(el => el.classList.toggle("on", el.dataset.d === key));
+  if (n) openCase(n);
+}
+
+nodes.forEach(el => {
+  const go = () => { location.hash = el.dataset.d; };
+  el.addEventListener("click", go);
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+});
+
+panel.addEventListener("click", e => {
+  const b = e.target.closest(".case button");
+  if (!b) return;
+  const box = b.parentElement;
+  const open = box.classList.toggle("open");
+  b.setAttribute("aria-expanded", String(open));
+});
+
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
