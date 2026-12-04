@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wayne — data portfolio</title>
-<meta name="description" content="Wayne: Data Analyst who turns retail and e-commerce data into automated dashboards.">
+<title>Wayne — Analytics Engineer</title>
+<meta name="description" content="Wayne, Analytics Engineer. From raw data to the director&#x27;s dashboard: end to end, on my own.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -15,147 +15,175 @@
 html{background:var(--page)}
 body{margin:0;font-family:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(160deg,#E8F3EB 0%,#EEF5EF 55%,#F4F7F2 100%);min-height:100vh;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 60px}
-.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
-.top a{text-decoration:none;border:var(--b);border-radius:999px;padding:6px 14px;background:var(--w);box-shadow:var(--sh2);font-size:14px}
-h1{font-size:clamp(46px,7.5vw,88px);line-height:1;margin:26px 0 0;font-weight:800;letter-spacing:-.025em}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 28px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px}
+.top a,.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border:var(--b);border-radius:12px;background:var(--w);box-shadow:var(--sh2);padding:9px 16px;transition:transform .12s,box-shadow .12s}
+.top a:hover,.btn:hover,.kpi:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+h1{font-size:clamp(48px,7.5vw,92px);line-height:.98;margin:30px 0 0;font-weight:800;letter-spacing:-.025em}
 h1 span{display:block;color:var(--gd)}
-.sub{color:var(--muted);font-size:clamp(17px,2vw,21px);margin:18px 0 34px;max-width:44ch;line-height:1.45}
+.value{font-size:clamp(21px,2.6vw,30px);font-weight:700;line-height:1.3;max-width:32ch;margin:20px 0 34px}
+.value em{font-style:normal;background:var(--hl);border:2px solid var(--ink);border-radius:8px;padding:0 6px}
 .panel{background:var(--w);border:var(--b);border-radius:18px;box-shadow:var(--sh);padding:20px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.kpi{border:var(--b);border-radius:14px;box-shadow:var(--sh2);padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
-.kpi i{font-size:32px;grid-row:span 2}
+.kpi{border:var(--b);border-radius:14px;box-shadow:var(--sh2);padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;transition:transform .12s,box-shadow .12s}
+.kpi i{font-size:30px;grid-row:span 2}
 .kpi .lb{font-size:13px;font-weight:600}
-.kpi .v{font-size:26px;font-weight:800;line-height:1.1}
+.kpi .v{font-size:25px;font-weight:800;line-height:1.1}
 .kpi .pill{grid-column:1/-1;justify-self:start;margin-top:8px}
-.pill{border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--w);white-space:nowrap}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--w);white-space:nowrap}
 .bg-g{background:var(--g)}.bg-y{background:var(--y)}.bg-p{background:var(--p)}.bg-m{background:var(--m)}.bg-w{background:var(--w)}
-h2{font-size:30px;font-weight:800;margin:52px 0 18px;display:flex;align-items:center;gap:12px}
+h2{font-size:30px;font-weight:800;margin:56px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 h2 small{font-size:14px;font-weight:600;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;background:var(--w)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.step{position:relative;background:var(--w);border:var(--b);border-radius:14px;box-shadow:var(--sh2);padding:14px}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);font-weight:800;font-size:18px}
+.step .n{display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:8px;background:var(--g);font-weight:800;font-size:14px;margin-bottom:8px}
+.step b{display:block;font-size:16px;margin-bottom:4px}
+.step>span:last-child{display:block;font-size:13px;line-height:1.45;color:var(--muted)}
+.feat{background:var(--w);border:var(--b);border-radius:18px;box-shadow:var(--sh);overflow:hidden;margin-bottom:34px}
+.feat-head{padding:18px 22px;border-bottom:var(--b)}
+.feat-head h3{font-size:clamp(24px,3vw,32px);font-weight:800;margin:10px 0 2px}
+.feat-head p{margin:0;font-weight:600}
+.feat-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:22px}
+.lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.feat-body p:not(.lbl){margin:0 0 18px;font-size:15.5px;line-height:1.6}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini{border:var(--b);border-radius:12px;box-shadow:var(--sh2);padding:12px 14px;background:var(--w)}
+.mini .v{font-size:24px;font-weight:800;line-height:1.15;color:var(--gd)}
+.mini .l{font-size:13px;line-height:1.4;margin-top:4px}
+.insight{display:flex;gap:14px;margin:0 22px 22px;border:var(--b);border-radius:14px;background:var(--y);padding:14px 16px}
+.insight i{font-size:28px}
+.insight p:not(.lbl){margin:0;font-size:15.5px;line-height:1.55}
+.flow{border-top:var(--b);padding:18px 22px 22px;background:#F4F8F5}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.flow li{position:relative;border:2px solid var(--ink);border-radius:10px;background:var(--w);padding:10px 12px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);font-weight:800}
+.flow li b{display:block;font-size:14px}
+.flow li small{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--muted)}
 .tbl{background:var(--w);border:var(--b);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
 table{width:100%;border-collapse:collapse}
 th{background:var(--y);text-align:left;font-weight:800;font-size:14px;padding:14px 16px;border-bottom:var(--b)}
 td{padding:16px;vertical-align:top;border-bottom:2px solid var(--ink);font-size:14.5px;line-height:1.5}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#F3F8F4}
-.proj th:nth-child(1){width:56px}.proj th:nth-child(2){width:19%}.proj th:nth-child(3),.proj th:nth-child(4){width:22%}
-.no{display:inline-grid;place-items:center;width:34px;height:34px;border:var(--b);border-radius:10px;font-weight:800;background:var(--w);box-shadow:2px 2px 0 var(--ink)}
-.area{display:inline-block;margin-top:8px;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+.more th:nth-child(1){width:22%}.more th:nth-child(2){width:36%}
 .res{margin:0;padding:0;list-style:none}
 .res li{margin:0 0 8px;padding-left:18px;position:relative}
 .res li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--ink);border-radius:2px}
 .num{background:var(--hl);border:2px solid var(--ink);border-radius:6px;padding:0 5px;font-weight:800;white-space:nowrap}
-.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
-.duo h2{margin-top:52px}
 .bar{display:inline-block;vertical-align:middle;width:84px;height:18px;border:2px solid var(--ink);border-radius:6px;background:var(--w);overflow:hidden}
 .bar span{display:block;height:100%;background:var(--gd);border-right:2px solid var(--ink)}
 .pct{margin-left:8px;font-weight:800}
 .fast{white-space:nowrap}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px}
-.tile{border:var(--b);border-radius:16px;box-shadow:var(--sh2);padding:18px;text-align:center;font-weight:800;font-size:20px;line-height:1.25}
-.contact{margin-top:52px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--y)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
+.tile{display:flex;align-items:center;justify-content:center;gap:10px;border:var(--b);border-radius:16px;box-shadow:var(--sh2);padding:18px;text-align:center;font-weight:800;font-size:19px;line-height:1.25}
+.tile i{font-size:24px}
+.contact{margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--y)}
 .contact h2{margin:0}
 .contact p{margin:6px 0 0;font-size:16px}
-.btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border:var(--b);border-radius:12px;box-shadow:var(--sh2);padding:12px 18px;transition:transform .12s,box-shadow .12s}
-.btn:hover,.kpi:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.kpi{transition:transform .12s,box-shadow .12s}
-.btn i{font-size:20px}
+.btn i,.top a i{font-size:20px}
 footer{margin-top:40px;font-size:13px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr;gap:0}}
+@media (max-width:1020px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step:nth-child(3)::after{display:none}.feat-body{grid-template-columns:1fr}.flow ol{grid-template-columns:1fr}.flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%)}}
 @media (max-width:820px){
  .tbl.cards{overflow:visible;background:transparent;border:0;box-shadow:none}
- .proj,.proj tbody,.proj tr,.proj td{display:block;width:100%}
- .proj thead{display:none}
- .proj tbody tr{background:var(--w);border:var(--b);border-radius:16px;box-shadow:var(--sh2);margin-bottom:16px;padding:6px 4px}
- .proj td{border-bottom:2px dashed var(--line);padding:10px 12px}
- .proj tbody tr td:last-child{border-bottom:0}
- .proj td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;color:var(--muted)}
- .proj td[data-label="#"]{display:none}
+ .more,.more tbody,.more tr,.more td{display:block;width:100%}
+ .more thead{display:none}
+ .more tbody tr{background:var(--w);border:var(--b);border-radius:16px;box-shadow:var(--sh2);margin-bottom:16px;padding:6px 4px}
+ .more td{border-bottom:2px dashed var(--line);padding:10px 12px}
+ .more tbody tr td:last-child{border-bottom:0}
+ .more td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;color:var(--muted)}
  th,td{padding:10px;font-size:13px}
  .bar{width:44px}
  .tiles{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}.step::after{display:none}
 }
-@media (max-width:520px){.kpis{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.btn,.kpi{transition:none}}
+@media (max-width:520px){.kpis,.res-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.btn,.kpi,.top a{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><span>01 / portfolio</span><a href="#contact">Contact</a></div>
-<h1>Wayne<span>Data Analyst</span></h1>
-<p class="sub">I turn retail and e-commerce data into automated dashboards that managers use every day.</p>
+<div class="top"><span>wayne / portfolio</span><a href="https://github.com/wayneagent" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a></div>
 
-<section class="panel" aria-label="Headline results">
+<h1>Wayne<span>Analytics Engineer</span></h1>
+<p class="value">From raw data to the director's dashboard: <em>end to end, on my own.</em></p>
+
+<section class="panel" aria-label="Proof in numbers">
 <div class="kpis">
-<div class="kpi bg-g"><i class="ti ti-clock-hour-4" aria-hidden="true"></i><div><div class="lb">Manual work removed</div><div class="v">200+ h/yr</div></div><span class="pill">4–6 h every week</span></div>
-<div class="kpi bg-y"><i class="ti ti-checks" aria-hidden="true"></i><div><div class="lb">Orders reconciled</div><div class="v">271,654</div></div><span class="pill">0 errors</span></div>
-<div class="kpi bg-p"><i class="ti ti-zoom-check" aria-hidden="true"></i><div><div class="lb">Orders analysed</div><div class="v">644,593</div></div><span class="pill">9.7% short found</span></div>
-<div class="kpi bg-m"><i class="ti ti-bolt" aria-hidden="true"></i><div><div class="lb">Fastest speed-up</div><div class="v">93%</div></div><span class="pill">invoice downloads</span></div>
+<div class="kpi bg-g"><i class="ti ti-building-store" aria-hidden="true"></i><div><div class="lb">Serves</div><div class="v">4 FMCG brands</div></div><span class="pill">major brands in Vietnam</span></div>
+<div class="kpi bg-y"><i class="ti ti-clock-hour-4" aria-hidden="true"></i><div><div class="lb">Manual work removed</div><div class="v">300+ h/yr</div></div><span class="pill">across 2 projects</span></div>
+<div class="kpi bg-p"><i class="ti ti-rocket" aria-hidden="true"></i><div><div class="lb">Request to launch</div><div class="v">&lt; 2 weeks</div></div><span class="pill">per featured project</span></div>
+<div class="kpi bg-m"><i class="ti ti-database" aria-hidden="true"></i><div><div class="lb">Orders analysed</div><div class="v">644,593</div></div><span class="pill">in one study</span></div>
 </div>
 </section>
 
-<h2>Projects <small>7 projects · measured results</small></h2>
+<h2>How I work <small>every step done by me</small></h2>
+<ol class="steps">
+<li class="step"><span class="n">1</span><b>Brief</b><span>Sit with the business and pin down the question</span></li>
+<li class="step"><span class="n">2</span><b>Collect</b><span>Pull data from sales systems, web analytics and Excel</span></li>
+<li class="step"><span class="n">3</span><b>Clean</b><span>Fix, join and standardise it automatically</span></li>
+<li class="step"><span class="n">4</span><b>Check</b><span>Recalculate every key number a second way</span></li>
+<li class="step"><span class="n">5</span><b>Dashboard</b><span>One clear page, refreshed every morning</span></li>
+<li class="step"><span class="n">6</span><b>Hand over</b><span>User guide, training and support</span></li>
+</ol>
+
+<h2>Featured projects</h2>
+<article class="feat">
+<header class="feat-head bg-g"><div><span class="pill">Featured 01</span><h3>Supplier sales dashboards</h3><p>Serves 4 major FMCG brands in Vietnam</p></div></header>
+<div class="feat-body">
+<div><p class="lbl">The problem</p><p>Each brand&#x27;s online sales report was a separate project, exported and merged by hand in Excel every day. The way numbers were counted drifted from brand to brand, and nothing checked them.</p><p class="lbl">What I built, end to end</p><p>One automated system that refreshes daily and gives each brand its own private dashboard: sales, orders, the shopper journey from product view to purchase, and new vs. returning customers.</p></div>
+<div><p class="lbl">Results</p><div class="res-grid"><div class="mini"><div class="v">~1 day</div><div class="l">of work saved every month</div></div><div class="mini"><div class="v">4 → 1</div><div class="l">separate reports into one system</div></div><div class="mini"><div class="v">0</div><div class="l">errors across 271,654 orders checked</div></div><div class="mini"><div class="v">&lt; 2 weeks</div><div class="l">from request to launch</div></div></div></div>
+</div>
+<div class="insight"><i class="ti ti-bulb" aria-hidden="true"></i><div><p class="lbl">Insight that changed a decision</p><p>One brand saw product views fall <b class="num">37%</b> and add-to-cart fall <b class="num">39%</b>, while orders rose <b class="num">8%</b>. The problem was traffic, not conversion, so the team pushed visibility instead of cutting prices.</p></div></div>
+<div class="flow"><p class="lbl">How it's built</p><ol><li><b>Sources</b><small>POS orders · GA4 events · product lists</small></li><li><b>Daily load</b><small>Parquet by day, customer details removed</small></li><li><b>Model</b><small>dbt: bronze → silver → gold</small></li><li><b>Check</b><small>62 independent re-checks + brand isolation</small></li><li><b>Publish</b><small>4 private pages · ~10 s each</small></li></ol></div>
+</article>
+<article class="feat">
+<header class="feat-head bg-p"><div><span class="pill">Featured 02</span><h3>New product rollout tracker</h3><p>Used by the commercial directors</p></div></header>
+<div class="feat-body">
+<div><p class="lbl">The problem</p><p>740 new shop-in-shop products were followed across 3 separate Excel files that kept crashing. Updating them took 4–6 hours a week, and no one could see which items were stuck.</p><p class="lbl">What I built, end to end</p><p>One dashboard that shows where every product stands (no purchase order, waiting for supplier, in warehouse, on the way, live online) and flags the ones that are stuck. Yesterday&#x27;s data is ready every morning.</p></div>
+<div><p class="lbl">Results</p><div class="res-grid"><div class="mini"><div class="v">4–6 h</div><div class="l">of manual work removed every week</div></div><div class="mini"><div class="v">3 → 1</div><div class="l">crashing files into one dashboard</div></div><div class="mini"><div class="v">81.4% → 86.1%</div><div class="l">products live online, above the 85% target</div></div><div class="mini"><div class="v">&lt; 2 weeks</div><div class="l">from request to launch</div></div></div></div>
+</div>
+<div class="insight"><i class="ti ti-bulb" aria-hidden="true"></i><div><p class="lbl">Insight that changed a decision</p><p>At one snapshot the tracker flagged <b class="num">67</b> products with no purchase order and <b class="num">21</b> waiting on suppliers, so buyers knew exactly which items to chase.</p></div></div>
+<div class="flow"><p class="lbl">How it's built</p><ol><li><b>Sources</b><small>Store stock · transfer requests · supplier orders</small></li><li><b>Collect</b><small>Automated report downloads</small></li><li><b>Model</b><small>Parquet + DuckDB, star schema → one big table</small></li><li><b>Check</b><small>Automated quality gate before each update</small></li><li><b>Publish</b><small>One offline HTML dashboard</small></li></ol></div>
+</article>
+
+<h2>More data projects</h2>
 <div class="tbl cards">
-<table class="proj">
-<thead><tr><th>#</th><th>Project</th><th>Before</th><th>What I built</th><th>Results</th></tr></thead>
+<table class="more">
+<thead><tr><th>Project</th><th>Problem</th><th>Results</th></tr></thead>
 <tbody>
-<tr id="p01"><td data-label="#"><span class="no">01</span></td><td data-label="Project"><strong>Supplier sales dashboards</strong><br><span class="area bg-g">Retail</span></td><td data-label="Before">4 brands&#x27; sales reports were exported and merged by hand in Excel, and the numbers did not match.</td><td data-label="What I built">One automated system, refreshed daily, giving each brand its own private dashboard.</td><td data-label="Results"><ul class="res"><li><b class="num">4 → 1</b> projects to maintain</li><li><b class="num">0</b> differences across 271,654 orders</li><li><b class="num">~10 s</b> to publish a dashboard</li><li>One brand saw views <b class="num">−37%</b> but orders <b class="num">+8%</b>, and shifted to traffic instead of discounts</li></ul></td></tr>
-<tr id="p02"><td data-label="#"><span class="no">02</span></td><td data-label="Project"><strong>New product rollout tracker</strong><br><span class="area bg-g">Retail</span></td><td data-label="Before">740 new products were tracked in 3 Excel files that kept crashing, costing 4–6 hours a week.</td><td data-label="What I built">One dashboard showing each product&#x27;s stage and flagging stuck items, updated every morning.</td><td data-label="Results"><ul class="res"><li><b class="num">4–6 h/week</b> of manual work removed (200+ h/yr)</li><li><b class="num">3 → 1</b> files</li><li>Products live online <b class="num">81.4% → 86.1%</b>, above the 85% target</li></ul></td></tr>
-<tr id="p03"><td data-label="#"><span class="no">03</span></td><td data-label="Project"><strong>Delivery quality</strong><br><span class="area bg-g">Retail</span></td><td data-label="Before">Orders arrived with items missing, but nobody could see where or why.</td><td data-label="What I built">Dashboards built from 644,593 orders, broken down by region, manager and store.</td><td data-label="Results"><ul class="res"><li><b class="num">9.7%</b> of orders short, <b class="num">3.7×</b> the late rate</li><li>Warehouse shipped <b class="num">96.2%</b> in full, so the fix is in stores</li><li><b class="num">+24%</b> short orders captured by adding pickup to the KPI</li><li>Evening orders: <b class="num">17%</b> of volume, <b class="num">61%</b> of transfer failures</li></ul></td></tr>
-<tr id="p04"><td data-label="#"><span class="no">04</span></td><td data-label="Project"><strong>Marketplace research</strong><br><span class="area bg-y">Market research</span></td><td data-label="Before">Choosing products to sell meant checking 4 marketplaces by hand.</td><td data-label="What I built">Tools that collect price, sales and seller into one dated Excel format.</td><td data-label="Results"><ul class="res"><li><b class="num">~1,000</b> products in 1–2 minutes</li><li><b class="num">4</b> marketplaces, <b class="num">1</b> format</li><li>Reviewer personal data removed</li></ul></td></tr>
-<tr id="p05"><td data-label="#"><span class="no">05</span></td><td data-label="Project"><strong>Data health-check app</strong><br><span class="area bg-p">Tools</span></td><td data-label="Before">Raw data was checked in Excel: slow, and capped at about 1 million rows.</td><td data-label="What I built">A desktop app that finds errors and suggests fixes in seconds.</td><td data-label="Results"><ul class="res"><li><b class="num">12.5M</b> rows checked in <b class="num">32 s</b></li><li>Up to <b class="num">84%</b> faster than the first version</li><li>Caught hidden spaces that silently broke reports</li></ul></td></tr>
-<tr id="p06"><td data-label="#"><span class="no">06</span></td><td data-label="Project"><strong>VAT invoice automation</strong><br><span class="area bg-p">Tools</span></td><td data-label="Before">Invoices were downloaded by hand, 31 days per search, across 3 invoice types.</td><td data-label="What I built">A tool that downloads every month and type and merges them into one deduplicated ledger.</td><td data-label="Results"><ul class="res"><li><b class="num">93%</b> faster per download</li><li><b class="num">Thousands</b> of invoices a month, no retyping</li></ul></td></tr>
-<tr id="p07"><td data-label="#"><span class="no">07</span></td><td data-label="Project"><strong>Meeting assistant</strong><br><span class="area bg-p">Tools</span></td><td data-label="Before">Meeting notes were typed and filed by hand after every call.</td><td data-label="What I built">An app that records, transcribes, recognises speakers and writes the minutes.</td><td data-label="Results"><ul class="res"><li><b class="num">100%</b> of meetings filed automatically</li><li>Speaker recognised in <b class="num">&lt; 15 ms</b></li></ul></td></tr>
+<tr><td data-label="Project"><strong>Delivery quality</strong></td><td data-label="Problem">Orders reached customers with items missing, and no one knew where.</td><td data-label="Results"><ul class="res"><li><b class="num">9.7%</b> of 644,593 orders arrived short</li><li>Warehouse shipped <b class="num">96.2%</b> in full, so the fix is in stores</li><li><b class="num">+24%</b> hidden short orders brought into the KPI</li></ul></td></tr>
+<tr><td data-label="Project"><strong>Marketplace research</strong></td><td data-label="Problem">Choosing products to sell meant browsing 4 marketplaces by hand.</td><td data-label="Results"><ul class="res"><li><b class="num">~1,000</b> products collected in 1–2 minutes</li><li><b class="num">4</b> marketplaces in <b class="num">1</b> comparable format</li></ul></td></tr>
+<tr><td data-label="Project"><strong>Data health-check app</strong></td><td data-label="Problem">Raw files were checked in Excel, which stops at about 1 million rows.</td><td data-label="Results"><ul class="res"><li><b class="num">12.5M</b> rows checked in <b class="num">32 s</b></li><li>Up to <b class="num">84%</b> faster than the first version</li></ul></td></tr>
 </tbody>
 </table>
 </div>
 
-<div class="duo">
-<div>
 <h2>Time saved <small>before → after</small></h2>
 <div class="tbl">
 <table>
 <thead><tr><th>Task</th><th>Before</th><th>After</th><th>Less time</th></tr></thead>
 <tbody>
-<tr><td data-label="Task">Rollout tracker update</td><td data-label="Before">4–6 h / week</td><td data-label="After">automatic</td><td data-label="Faster"><span class="fast"><span class="bar" role="img" aria-label="100% less time"><span style="width:100%"></span></span><b class="pct">100%</b></span></td></tr>
-<tr><td data-label="Task">VAT invoice download</td><td data-label="Before">30+ s</td><td data-label="After">&lt; 2 s</td><td data-label="Faster"><span class="fast"><span class="bar" role="img" aria-label="93% less time"><span style="width:93%"></span></span><b class="pct">93%</b></span></td></tr>
-<tr><td data-label="Task">Data-model check, 12.5M rows</td><td data-label="Before">35.6 s</td><td data-label="After">5.8 s</td><td data-label="Faster"><span class="fast"><span class="bar" role="img" aria-label="84% less time"><span style="width:84%"></span></span><b class="pct">84%</b></span></td></tr>
-<tr><td data-label="Task">Full file check, 12.5M rows</td><td data-label="Before">51 s</td><td data-label="After">32 s</td><td data-label="Faster"><span class="fast"><span class="bar" role="img" aria-label="37% less time"><span style="width:37%"></span></span><b class="pct">37%</b></span></td></tr>
+<tr><td data-label="Task">Supplier dashboards</td><td data-label="Before">~1 day / month</td><td data-label="After">automatic</td><td data-label="Less time"><span class="fast"><span class="bar" role="img" aria-label="100% less time"><span style="width:100%"></span></span><b class="pct">100%</b></span></td></tr>
+<tr><td data-label="Task">Rollout tracker</td><td data-label="Before">4–6 h / week</td><td data-label="After">automatic</td><td data-label="Less time"><span class="fast"><span class="bar" role="img" aria-label="100% less time"><span style="width:100%"></span></span><b class="pct">100%</b></span></td></tr>
+<tr><td data-label="Task">Data-model check, 12.5M rows</td><td data-label="Before">35.6 s</td><td data-label="After">5.8 s</td><td data-label="Less time"><span class="fast"><span class="bar" role="img" aria-label="84% less time"><span style="width:84%"></span></span><b class="pct">84%</b></span></td></tr>
+<tr><td data-label="Task">Full file check, 12.5M rows</td><td data-label="Before">51 s</td><td data-label="After">32 s</td><td data-label="Less time"><span class="fast"><span class="bar" role="img" aria-label="37% less time"><span style="width:37%"></span></span><b class="pct">37%</b></span></td></tr>
 </tbody>
 </table>
-</div>
-</div>
-<div>
-<h2>Toolbox</h2>
-<div class="tbl">
-<table>
-<thead><tr><th>Step</th><th>Tools</th></tr></thead>
-<tbody>
-<tr><td data-label="Step"><strong>Collect</strong></td><td data-label="Tools">Playwright · GA4 · Excel / CSV</td></tr>
-<tr><td data-label="Step"><strong>Store</strong></td><td data-label="Tools">DuckDB · Parquet · SQLite</td></tr>
-<tr><td data-label="Step"><strong>Organise</strong></td><td data-label="Tools">SQL · dbt · star schema</td></tr>
-<tr><td data-label="Step"><strong>Schedule</strong></td><td data-label="Tools">Dagster</td></tr>
-<tr><td data-label="Step"><strong>Share</strong></td><td data-label="Tools">HTML dashboards · Cloudflare Workers · FastAPI</td></tr>
-<tr><td data-label="Step"><strong>Check</strong></td><td data-label="Tools">pytest · dbt tests · GitHub Actions</td></tr>
-</tbody>
-</table>
-</div>
-</div>
 </div>
 
 <div class="tiles">
-<div class="tile bg-g">Every number double-checked</div>
-<div class="tile bg-y">Customer privacy by default</div>
-<div class="tile bg-p">Build once, reuse everywhere</div>
+<div class="tile bg-g"><i class="ti ti-checks" aria-hidden="true"></i>Every number double-checked</div>
+<div class="tile bg-y"><i class="ti ti-shield-lock" aria-hidden="true"></i>Customer privacy by default</div>
+<div class="tile bg-p"><i class="ti ti-recycle" aria-hidden="true"></i>Build once, reuse everywhere</div>
 </div>
 
 <section class="panel contact" id="contact">
-<div><h2>Let's talk</h2><p>Open to a conversation about data work.</p></div>
-<div class="btns"><a class="btn bg-w" href="https://github.com/wayneagent" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a></div>
+<div><h2>Let's talk</h2><p>Open to Analytics Engineer and data roles.</p></div>
+<div><a class="btn" href="https://github.com/wayneagent" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a></div>
 </section>
 
-<footer><span>Project code is private · company and client names are anonymised</span><span>© Wayne</span></footer>
+<footer><span>Project code is private · company and brand names are anonymised</span><span>© Wayne</span></footer>
 </div>
 </body>
 </html>
