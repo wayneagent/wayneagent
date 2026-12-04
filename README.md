@@ -1,4 +1,4 @@
-<a href="https://wayneagent.github.io/wayneagent/"><img src="assets/banner.svg" alt="Wayne, Data Analyst. From raw data to the director's dashboard: end to end, on my own." width="720"></a>
+<a href="https://wayneagent.github.io/wayneagent/"><img src="assets/banner.svg" alt="Ngo Chon Quang, Data Analyst. From raw data to the director's dashboard: end to end, on my own." width="720"></a>
 
 **[Open the full portfolio →](https://wayneagent.github.io/wayneagent/)**
 
