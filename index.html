@@ -4,288 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wayne — data portfolio</title>
-<meta name="description" content="Wayne: Data Analyst building data pipelines for retail and e-commerce operations.">
+<meta name="description" content="Wayne: Data Analyst who turns retail and e-commerce data into automated dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-:root{--bg:#fff;--ink:#111;--muted:#6b6b6b;--faint:#9a9a9a;--line:#dcdcdc;--soft:#f4f4f4;--accent:#1f5fff;--accent-soft:#eef3ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#ececec;--muted:#9b9b9b;--faint:#6f6f6f;--line:#2b2b2b;--soft:#171717;--accent:#6b93ff;--accent-soft:#141d33}}
+:root{--ink:#111;--g:#a3e635;--gd:#15803d;--y:#fde047;--p:#c4b5fd;--m:#99f6e4;--w:#fff;--b:3px solid var(--ink);--sh:6px 6px 0 var(--ink);--sh2:4px 4px 0 var(--ink)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1160px;margin:0 auto;padding:28px 28px 40px;min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:13px;color:var(--muted)}
-header b{color:var(--ink);font-weight:500}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:28px}
-.stage{position:sticky;top:28px}
-svg{width:100%;height:auto;display:block}
-.node{cursor:pointer;outline:none}
-.node .box{fill:var(--bg);stroke:var(--line);stroke-width:1;transition:stroke .15s}
-.node .head{fill:var(--soft)}
-.node .title{font:500 14px var(--mono);fill:var(--ink)}
-.node .row{font:12px var(--mono);fill:var(--muted)}
-.node .key{fill:var(--faint)}
-.node:hover .box,.node:focus-visible .box{stroke:var(--ink)}
-.node.on .box{stroke:var(--accent);stroke-width:1.6}
-.node.on .head{fill:var(--accent-soft)}
-.node.on .title{fill:var(--accent)}
-.edge{stroke:var(--line);stroke-width:1;transition:stroke .15s}
-.edge.on{stroke:var(--accent);stroke-width:1.4}
-.fk{font:11px var(--mono);fill:var(--faint)}
-.fk.on{fill:var(--accent)}
-.hint{font:12px var(--mono);color:var(--faint);margin-top:10px;text-align:center}
-.panel{border-left:1px solid var(--line);padding-left:32px;min-height:60vh}
-.crumb{font:12px var(--mono);color:var(--faint);margin:0 0 10px}
-.panel h1{font-size:26px;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
-.lede{font-size:16px;line-height:1.6;color:var(--muted);margin:0 0 26px;max-width:46ch}
-.rule{display:grid;grid-template-columns:22px 1fr;gap:4px 8px;margin:0 0 14px;font-size:14px;line-height:1.5}
-.rule span{font:12px var(--mono);color:var(--accent);padding-top:2px}
-.rule p{margin:0}.rule small{display:block;color:var(--muted);font-size:13px}
-.group{font:12px var(--mono);color:var(--faint);margin:22px 0 8px;text-transform:lowercase}
-.case{border-top:1px solid var(--line)}
-.case button{all:unset;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;width:100%;padding:14px 0}
-.case button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.case .n{font:12px var(--mono);color:var(--faint)}
-.case .t{font-size:15px;font-weight:500}
-.case .big{font:500 20px var(--mono);color:var(--ink);text-align:right;white-space:nowrap}
-.case.open .big{color:var(--accent)}
-.case .body{display:none;padding:0 0 18px 38px}
-.case.open .body{display:block}
-.case .lbl{font-size:13px;color:var(--muted);margin:-6px 0 14px}
-.pts{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--muted)}
-.pts li{margin:0 0 6px}
-.pts li::marker{color:var(--faint)}
-.pts strong{color:var(--ink);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chip{font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 7px}
-.layer{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
-.layer>span{font:12px var(--mono);color:var(--faint)}
-.layer .chips{margin:0}
-.dom{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-.dom span{font:12px var(--mono);color:var(--muted)}
-.dom a{font:12px var(--mono)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.btn{font:500 14px var(--sans);border:1px solid var(--ink);color:var(--ink);border-radius:6px;padding:10px 16px}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
-.btn.primary:hover{background:var(--accent);color:#fff}
-footer{margin-top:40px;font:12px var(--mono);color:var(--faint);display:flex;justify-content:space-between}
-@media (max-width:860px){main{grid-template-columns:1fr;gap:20px}.stage{position:static}.panel{border-left:0;border-top:1px solid var(--line);padding:24px 0 0;min-height:0}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{background:#d9f7e6}
+body{margin:0;font-family:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,#b9f3dc 0%,#e3f8e4 45%,#f7f9e6 100%);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
+.top a{text-decoration:none;border:var(--b);border-radius:999px;padding:6px 14px;background:var(--w);box-shadow:var(--sh2);font-size:14px}
+h1{font-size:clamp(46px,7.5vw,88px);line-height:1;margin:26px 0 0;font-weight:800;letter-spacing:-.025em}
+h1 span{display:block;color:var(--gd)}
+.sub{font-size:clamp(17px,2vw,21px);margin:18px 0 34px;max-width:44ch;line-height:1.45}
+.panel{background:var(--w);border:var(--b);border-radius:18px;box-shadow:var(--sh);padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpi{border:var(--b);border-radius:14px;box-shadow:var(--sh2);padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+.kpi i{font-size:32px;grid-row:span 2}
+.kpi .lb{font-size:13px;font-weight:600}
+.kpi .v{font-size:26px;font-weight:800;line-height:1.1}
+.kpi .pill{grid-column:1/-1;justify-self:start;margin-top:8px}
+.pill{border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--w);white-space:nowrap}
+.bg-g{background:var(--g)}.bg-y{background:var(--y)}.bg-p{background:var(--p)}.bg-m{background:var(--m)}.bg-w{background:var(--w)}
+h2{font-size:30px;font-weight:800;margin:52px 0 18px;display:flex;align-items:center;gap:12px}
+h2 small{font-size:14px;font-weight:600;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;background:var(--w)}
+.tbl{background:var(--w);border:var(--b);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{background:var(--y);text-align:left;font-weight:800;font-size:14px;padding:14px 16px;border-bottom:var(--b)}
+td{padding:16px;vertical-align:top;border-bottom:2px solid var(--ink);font-size:14.5px;line-height:1.5}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f6fff0}
+.proj th:nth-child(1){width:56px}.proj th:nth-child(2){width:19%}.proj th:nth-child(3),.proj th:nth-child(4){width:22%}
+.no{display:inline-grid;place-items:center;width:34px;height:34px;border:var(--b);border-radius:10px;font-weight:800;background:var(--w);box-shadow:2px 2px 0 var(--ink)}
+.area{display:inline-block;margin-top:8px;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+.res{margin:0;padding:0;list-style:none}
+.res li{margin:0 0 8px;padding-left:18px;position:relative}
+.res li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--ink);border-radius:2px}
+.num{background:var(--g);border:2px solid var(--ink);border-radius:6px;padding:0 5px;font-weight:800;white-space:nowrap}
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.duo h2{margin-top:52px}
+.bar{display:inline-block;vertical-align:middle;width:84px;height:18px;border:2px solid var(--ink);border-radius:6px;background:var(--w);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--gd);border-right:2px solid var(--ink)}
+.pct{margin-left:8px;font-weight:800}
+.fast{white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px}
+.tile{border:var(--b);border-radius:16px;box-shadow:var(--sh2);padding:18px;text-align:center;font-weight:800;font-size:20px;line-height:1.25}
+.contact{margin-top:52px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--y)}
+.contact h2{margin:0}
+.contact p{margin:6px 0 0;font-size:16px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border:var(--b);border-radius:12px;box-shadow:var(--sh2);padding:12px 18px;transition:transform .12s,box-shadow .12s}
+.btn:hover,.kpi:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.kpi{transition:transform .12s,box-shadow .12s}
+.btn i{font-size:20px}
+footer{margin-top:40px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr;gap:0}}
+@media (max-width:820px){
+ .tbl.cards{overflow:visible;background:transparent;border:0;box-shadow:none}
+ .proj,.proj tbody,.proj tr,.proj td{display:block;width:100%}
+ .proj thead{display:none}
+ .proj tbody tr{background:var(--w);border:var(--b);border-radius:16px;box-shadow:var(--sh2);margin-bottom:16px;padding:6px 4px}
+ .proj td{border-bottom:2px dashed #999;padding:10px 12px}
+ .proj tbody tr td:last-child{border-bottom:0}
+ .proj td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;color:#444}
+ .proj td[data-label="#"]{display:none}
+ th,td{padding:10px;font-size:13px}
+ .bar{width:44px}
+ .tiles{grid-template-columns:1fr}
+}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.btn,.kpi{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><span><b>wayne</b> / portfolio</span><span>star schema · v1</span></header>
-<main>
-<div class="stage">
-<svg viewBox="0 0 640 520" role="img" aria-labelledby="svgt">
-<title id="svgt">Star schema with fact_wayne at the centre and four dimensions: projects, stack, domain and contact.</title>
-<g id="edges">
-<line class="edge" data-d="dim_stack" x1="245" y1="232" x2="170" y2="150"/>
-<line class="edge" data-d="dim_projects" x1="395" y1="232" x2="470" y2="150"/>
-<line class="edge" data-d="dim_domain" x1="245" y1="300" x2="170" y2="370"/>
-<line class="edge" data-d="dim_contact" x1="395" y1="300" x2="470" y2="370"/>
-<text class="fk" data-d="dim_stack" x="150" y="206">stack_key</text>
-<text class="fk" data-d="dim_projects" x="430" y="206">project_key</text>
-<text class="fk" data-d="dim_domain" x="146" y="322">domain_key</text>
-<text class="fk" data-d="dim_contact" x="428" y="322">contact_key</text>
-</g>
-<g class="node" data-d="fact_wayne" tabindex="0" role="button" aria-label="fact_wayne: about Wayne">
-<rect class="box" x="225" y="200" width="190" height="122" rx="6"/>
-<path class="head" d="M225 206a6 6 0 0 1 6-6h178a6 6 0 0 1 6 6v24H225z"/>
-<text class="title" x="239" y="220">fact_wayne</text>
-<text class="row" x="239" y="250"><tspan class="key">role </tspan>data_analyst</text>
-<text class="row" x="239" y="270"><tspan class="key">next </tspan>data_engineer</text>
-<text class="row" x="239" y="290"><tspan class="key">exp  </tspan>&lt; 2 yrs</text>
-<text class="row" x="239" y="310"><tspan class="key">ships</tspan> 11 repos</text>
-</g>
-<g class="node" data-d="dim_stack" tabindex="0" role="button" aria-label="dim_stack: tools and technologies">
-<rect class="box" x="30" y="60" width="170" height="92" rx="6"/>
-<path class="head" d="M30 66a6 6 0 0 1 6-6h158a6 6 0 0 1 6 6v24H30z"/>
-<text class="title" x="44" y="80">dim_stack</text>
-<text class="row" x="44" y="110">python · sql</text>
-<text class="row" x="44" y="130">duckdb · dbt</text>
-</g>
-<g class="node" data-d="dim_projects" tabindex="0" role="button" aria-label="dim_projects: seven projects">
-<rect class="box" x="440" y="60" width="170" height="92" rx="6"/>
-<path class="head" d="M440 66a6 6 0 0 1 6-6h158a6 6 0 0 1 6 6v24H440z"/>
-<text class="title" x="454" y="80">dim_projects</text>
-<text class="row" x="454" y="110">7 projects</text>
-<text class="row" x="454" y="130">problem → result</text>
-</g>
-<g class="node" data-d="dim_domain" tabindex="0" role="button" aria-label="dim_domain: business domains">
-<rect class="box" x="30" y="368" width="170" height="92" rx="6"/>
-<path class="head" d="M30 374a6 6 0 0 1 6-6h158a6 6 0 0 1 6 6v24H30z"/>
-<text class="title" x="44" y="388">dim_domain</text>
-<text class="row" x="44" y="418">retail ops</text>
-<text class="row" x="44" y="438">e-commerce</text>
-</g>
-<g class="node" data-d="dim_contact" tabindex="0" role="button" aria-label="dim_contact: LinkedIn and CV">
-<rect class="box" x="440" y="368" width="170" height="92" rx="6"/>
-<path class="head" d="M440 374a6 6 0 0 1 6-6h158a6 6 0 0 1 6 6v24H440z"/>
-<text class="title" x="454" y="388">dim_contact</text>
-<text class="row" x="454" y="418">linkedin</text>
-<text class="row" x="454" y="438">cv.pdf</text>
-</g>
-</svg>
-<p class="hint">select a table</p>
+<div class="top"><span>01 / portfolio</span><a href="#contact">Contact</a></div>
+<h1>Wayne<span>Data Analyst</span></h1>
+<p class="sub">I turn retail and e-commerce data into automated dashboards that managers use every day.</p>
+
+<section class="panel" aria-label="Headline results">
+<div class="kpis">
+<div class="kpi bg-g"><i class="ti ti-clock-hour-4" aria-hidden="true"></i><div><div class="lb">Manual work removed</div><div class="v">200+ h/yr</div></div><span class="pill">4–6 h every week</span></div>
+<div class="kpi bg-y"><i class="ti ti-checks" aria-hidden="true"></i><div><div class="lb">Orders reconciled</div><div class="v">271,654</div></div><span class="pill">0 errors</span></div>
+<div class="kpi bg-p"><i class="ti ti-zoom-check" aria-hidden="true"></i><div><div class="lb">Orders analysed</div><div class="v">644,593</div></div><span class="pill">9.7% short found</span></div>
+<div class="kpi bg-m"><i class="ti ti-bolt" aria-hidden="true"></i><div><div class="lb">Fastest speed-up</div><div class="v">93%</div></div><span class="pill">invoice downloads</span></div>
 </div>
-<section class="panel" id="panel" aria-live="polite"></section>
-</main>
-<footer><span>no company data shown · names anonymised</span><span><a href="https://github.com/wayneagent">github.com/wayneagent</a></span></footer>
+</section>
+
+<h2>Projects <small>7 projects · measured results</small></h2>
+<div class="tbl cards">
+<table class="proj">
+<thead><tr><th>#</th><th>Project</th><th>Before</th><th>What I built</th><th>Results</th></tr></thead>
+<tbody>
+<tr id="p01"><td data-label="#"><span class="no">01</span></td><td data-label="Project"><strong>Supplier sales dashboards</strong><br><span class="area bg-g">Retail</span></td><td data-label="Before">4 brands&#x27; sales reports were exported and merged by hand in Excel, and the numbers did not match.</td><td data-label="What I built">One automated system, refreshed daily, giving each brand its own private dashboard.</td><td data-label="Results"><ul class="res"><li><b class="num">4 → 1</b> projects to maintain</li><li><b class="num">0</b> differences across 271,654 orders</li><li><b class="num">~10 s</b> to publish a dashboard</li><li>One brand saw views <b class="num">−37%</b> but orders <b class="num">+8%</b>, and shifted to traffic instead of discounts</li></ul></td></tr>
+<tr id="p02"><td data-label="#"><span class="no">02</span></td><td data-label="Project"><strong>New product rollout tracker</strong><br><span class="area bg-g">Retail</span></td><td data-label="Before">740 new products were tracked in 3 Excel files that kept crashing, costing 4–6 hours a week.</td><td data-label="What I built">One dashboard showing each product&#x27;s stage and flagging stuck items, updated every morning.</td><td data-label="Results"><ul class="res"><li><b class="num">4–6 h/week</b> of manual work removed (200+ h/yr)</li><li><b class="num">3 → 1</b> files</li><li>Products live online <b class="num">81.4% → 86.1%</b>, above the 85% target</li></ul></td></tr>
+<tr id="p03"><td data-label="#"><span class="no">03</span></td><td data-label="Project"><strong>Delivery quality</strong><br><span class="area bg-g">Retail</span></td><td data-label="Before">Orders arrived with items missing, but nobody could see where or why.</td><td data-label="What I built">Dashboards built from 644,593 orders, broken down by region, manager and store.</td><td data-label="Results"><ul class="res"><li><b class="num">9.7%</b> of orders short, <b class="num">3.7×</b> the late rate</li><li>Warehouse shipped <b class="num">96.2%</b> in full, so the fix is in stores</li><li><b class="num">+24%</b> short orders captured by adding pickup to the KPI</li><li>Evening orders: <b class="num">17%</b> of volume, <b class="num">61%</b> of transfer failures</li></ul></td></tr>
+<tr id="p04"><td data-label="#"><span class="no">04</span></td><td data-label="Project"><strong>Marketplace research</strong><br><span class="area bg-y">Market research</span></td><td data-label="Before">Choosing products to sell meant checking 4 marketplaces by hand.</td><td data-label="What I built">Tools that collect price, sales and seller into one dated Excel format.</td><td data-label="Results"><ul class="res"><li><b class="num">~1,000</b> products in 1–2 minutes</li><li><b class="num">4</b> marketplaces, <b class="num">1</b> format</li><li>Reviewer personal data removed</li></ul></td></tr>
+<tr id="p05"><td data-label="#"><span class="no">05</span></td><td data-label="Project"><strong>Data health-check app</strong><br><span class="area bg-p">Tools</span></td><td data-label="Before">Raw data was checked in Excel: slow, and capped at about 1 million rows.</td><td data-label="What I built">A desktop app that finds errors and suggests fixes in seconds.</td><td data-label="Results"><ul class="res"><li><b class="num">12.5M</b> rows checked in <b class="num">32 s</b></li><li>Up to <b class="num">84%</b> faster than the first version</li><li>Caught hidden spaces that silently broke reports</li></ul></td></tr>
+<tr id="p06"><td data-label="#"><span class="no">06</span></td><td data-label="Project"><strong>VAT invoice automation</strong><br><span class="area bg-p">Tools</span></td><td data-label="Before">Invoices were downloaded by hand, 31 days per search, across 3 invoice types.</td><td data-label="What I built">A tool that downloads every month and type and merges them into one deduplicated ledger.</td><td data-label="Results"><ul class="res"><li><b class="num">93%</b> faster per download</li><li><b class="num">Thousands</b> of invoices a month, no retyping</li></ul></td></tr>
+<tr id="p07"><td data-label="#"><span class="no">07</span></td><td data-label="Project"><strong>Meeting assistant</strong><br><span class="area bg-p">Tools</span></td><td data-label="Before">Meeting notes were typed and filed by hand after every call.</td><td data-label="What I built">An app that records, transcribes, recognises speakers and writes the minutes.</td><td data-label="Results"><ul class="res"><li><b class="num">100%</b> of meetings filed automatically</li><li>Speaker recognised in <b class="num">&lt; 15 ms</b></li></ul></td></tr>
+</tbody>
+</table>
 </div>
 
-<script>
-const LINKEDIN_URL = "";
-const CV_URL = "";
-const GITHUB_URL = "https://github.com/wayneagent";
+<div class="duo">
+<div>
+<h2>Time saved <small>before → after</small></h2>
+<div class="tbl">
+<table>
+<thead><tr><th>Task</th><th>Before</th><th>After</th><th>Less time</th></tr></thead>
+<tbody>
+<tr><td data-label="Task">Rollout tracker update</td><td data-label="Before">4–6 h / week</td><td data-label="After">automatic</td><td data-label="Faster"><span class="fast"><span class="bar" role="img" aria-label="100% less time"><span style="width:100%"></span></span><b class="pct">100%</b></span></td></tr>
+<tr><td data-label="Task">VAT invoice download</td><td data-label="Before">30+ s</td><td data-label="After">&lt; 2 s</td><td data-label="Faster"><span class="fast"><span class="bar" role="img" aria-label="93% less time"><span style="width:93%"></span></span><b class="pct">93%</b></span></td></tr>
+<tr><td data-label="Task">Data-model check, 12.5M rows</td><td data-label="Before">35.6 s</td><td data-label="After">5.8 s</td><td data-label="Faster"><span class="fast"><span class="bar" role="img" aria-label="84% less time"><span style="width:84%"></span></span><b class="pct">84%</b></span></td></tr>
+<tr><td data-label="Task">Full file check, 12.5M rows</td><td data-label="Before">51 s</td><td data-label="After">32 s</td><td data-label="Faster"><span class="fast"><span class="bar" role="img" aria-label="37% less time"><span style="width:37%"></span></span><b class="pct">37%</b></span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<h2>Toolbox</h2>
+<div class="tbl">
+<table>
+<thead><tr><th>Step</th><th>Tools</th></tr></thead>
+<tbody>
+<tr><td data-label="Step"><strong>Collect</strong></td><td data-label="Tools">Playwright · GA4 · Excel / CSV</td></tr>
+<tr><td data-label="Step"><strong>Store</strong></td><td data-label="Tools">DuckDB · Parquet · SQLite</td></tr>
+<tr><td data-label="Step"><strong>Organise</strong></td><td data-label="Tools">SQL · dbt · star schema</td></tr>
+<tr><td data-label="Step"><strong>Schedule</strong></td><td data-label="Tools">Dagster</td></tr>
+<tr><td data-label="Step"><strong>Share</strong></td><td data-label="Tools">HTML dashboards · Cloudflare Workers · FastAPI</td></tr>
+<tr><td data-label="Step"><strong>Check</strong></td><td data-label="Tools">pytest · dbt tests · GitHub Actions</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
 
-const CASES = [
-  {group:"retail", n:"01", t:"Supplier sales dashboards", big:"0", lbl:"differences from source data across 271,654 orders checked",
-   pts:["Before: four big consumer-goods brands each had a separate sales report, exported and merged by hand in Excel, and the numbers did not match.",
-        "Built one automated system that refreshes every day and gives each brand its own private dashboard.",
-        "**4 separate projects → 1** shared system: a rule fixed once is fixed for every brand.",
-        "**0 differences** from source data across **271,654 orders**, re-checked automatically before every update.",
-        "Publishing a brand's dashboard takes **about 10 seconds**.",
-        "Faster decisions: one brand saw product views **−37%** but orders **+8%**, so the team pushed traffic instead of cutting prices."],
-   stack:["Python","DuckDB","dbt","GA4","Cloudflare Workers"]},
-  {group:"retail", n:"02", t:"New product rollout tracker", big:"4–6 h", lbl:"of manual Excel work removed every week",
-   pts:["Before: directors followed **740** new shop-in-shop products across **3 separate Excel files** that kept crashing.",
-        "Built one dashboard showing where every product stands (not ordered, waiting for supplier, in warehouse, on the way, live online) and flagging the ones stuck.",
-        "**4–6 hours a week** of manual updates → fully automatic, **over 200 hours a year** saved.",
-        "**3 files → 1** dashboard; yesterday's full data is ready every morning, and the refresh runs in **a few seconds**.",
-        "Products live online rose from **81.4% to 86.1%** while the team used the tracker, beating the **85%** target."],
-   stack:["Python","DuckDB","Parquet","Playwright"]},
-  {group:"retail", n:"03", t:"Delivery quality", big:"9.7%", lbl:"of home deliveries arrived with items missing: 3.7× more common than late delivery",
-   pts:["Before: the delivery department knew orders arrived short but could not see where or why.",
-        "Analysed **644,593 home-delivery orders** and built dashboards that break the problem down by region, manager and store.",
-        "The central warehouse shipped **96.2%** in full, so the fix belongs in store operations, not the warehouse.",
-        "Found a blind spot: in-store pickup had the highest shortage rate (**10.7%**) but sat outside the KPI; counting it captures **~24% more** short orders.",
-        "Warehouse-to-store transfers: **96.1%** on time and in full (target 95%). Evening orders are **17%** of volume but **61%** of failures, a clear place to act."],
-   stack:["Python","DuckDB","Pandas"]},
-  {group:"market research", n:"04", t:"Marketplace research", big:"1,000", lbl:"products collected in 1–2 minutes",
-   pts:["Before: choosing products to sell meant checking Shopee, Lazada, TikTok Shop and Amazon listings by hand.",
-        "Built tools that collect price, sales and seller for each product into one Excel format, saved by date for month-to-month comparison.",
-        "About **1,000 products in 1–2 minutes** on TikTok Shop; **200 products in 15–30 seconds** on Lazada.",
-        "**4 marketplaces, 1 format**, so the same product can be compared across platforms.",
-        "Reviewer personal data removed before anything is saved."],
-   stack:["Python","Playwright","pytest"]},
-  {group:"tools", n:"05", t:"Data health-check app", big:"12×", lbl:"more rows than Excel can open, checked in 32 seconds",
-   pts:["Before: raw data was checked in Excel, which is slow and stops at about 1 million rows.",
-        "Built a desktop app that checks a file, finds errors and suggests fixes in seconds.",
-        "A **12.5 million-row** file (**3.4 GB**) checked in **32 seconds**.",
-        "Later versions: **37% faster** overall (51 s → 32 s); data-model checks **84% faster** (35.6 s → 5.8 s).",
-        "Caught product codes with invisible trailing spaces, an error that silently breaks reports and cannot be seen in Excel."],
-   stack:["Python","DuckDB","pytest"]},
-  {group:"tools", n:"06", t:"VAT invoice automation", big:"93%", lbl:"faster per download: 30+ seconds by hand → under 2 seconds",
-   pts:["Before: accountants downloaded VAT invoices from the tax portal by hand, at most 31 days per search, across 3 invoice types.",
-        "Built a tool that signs in once a day, downloads every month and invoice type, and merges them into one master spreadsheet.",
-        "Each download takes **under 2 seconds** instead of **30+ seconds** of clicking: **over 93% faster**.",
-        "Duplicates removed automatically; accountants' own notes in the master file are kept.",
-        "**Thousands of invoices a month** handled with no retyping."],
-   stack:["Python","Playwright","Pandas"]},
-  {group:"tools", n:"07", t:"Meeting assistant", big:"100%", lbl:"of meetings saved with notes, automatically",
-   pts:["Before: meeting notes were typed and filed by hand after every call.",
-        "Built an app that records, transcribes, recognises each speaker by voice and writes the minutes.",
-        "Live transcript in about **0.3 seconds**; a speaker recognised in **under 15 ms**.",
-        "**100%** of meetings get a dated Google Drive folder and formatted minutes, with no manual filing."],
-   stack:["Python","FastAPI","SQLite","Gemini API"]}
-];
+<div class="tiles">
+<div class="tile bg-g">Every number double-checked</div>
+<div class="tile bg-y">Customer privacy by default</div>
+<div class="tile bg-p">Build once, reuse everywhere</div>
+</div>
 
-const STACK = [
-  ["collect",["Playwright","GA4","Excel / CSV"]],
-  ["store",["DuckDB","Parquet","SQLite"]],
-  ["organise",["SQL","dbt","star schema"]],
-  ["schedule",["Dagster"]],
-  ["share",["HTML dashboards","Cloudflare Workers","FastAPI"]],
-  ["check",["pytest","dbt tests","GitHub Actions"]]
-];
+<section class="panel contact" id="contact">
+<div><h2>Let's talk</h2><p>Open to a conversation about data work.</p></div>
+<div class="btns"><a class="btn bg-w" href="https://github.com/wayneagent" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a></div>
+</section>
 
-const DOMAINS = [
-  ["Supplier and online sales",["01"]],
-  ["Supply chain: warehouse → store",["02","03"]],
-  ["Home delivery quality",["03"]],
-  ["Marketplace research",["04"]],
-  ["Accounting",["06"]],
-  ["Tools for analysts and teams",["05","07"]]
-];
-
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const contactButtons = () => {
-  const out = [];
-  if (LINKEDIN_URL) out.push(`<a class="btn primary" href="${LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a>`);
-  if (CV_URL) out.push(`<a class="btn" href="${CV_URL}" download>Download CV</a>`);
-  out.push(`<a class="btn${out.length ? "" : " primary"}" href="${GITHUB_URL}" target="_blank" rel="noopener">GitHub</a>`);
-  return out.join("");
-};
-const bold = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-const chips = xs => `<div class="chips">${xs.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>`;
-
-const VIEWS = {
-  fact_wayne: () => `
-    <p class="crumb">select * from fact_wayne</p>
-    <h1>Wayne</h1>
-    <p class="lede">Data Analyst, under two years in. I build the systems that collect business data, check it, and turn it into dashboards managers use every day.</p>
-    <div class="rule"><span>01</span><p>Every number is double-checked<small>Before a dashboard goes out, the key figures are recalculated a second, independent way.</small></p></div>
-    <div class="rule"><span>02</span><p>Customer privacy by default<small>Names, phone numbers and addresses are removed as soon as data comes in.</small></p></div>
-    <div class="rule"><span>03</span><p>Build once, reuse<small>One design serves many teams; only the settings change.</small></p></div>`,
-  dim_projects: () => {
-    let html = `<p class="crumb">select * from dim_projects</p><h1>7 projects</h1><p class="lede">What was slow or broken, what I built, and the measured result.</p>`;
-    let g = "";
-    CASES.forEach((c, i) => {
-      if (c.group !== g) { g = c.group; html += `<p class="group">${esc(g)}</p>`; }
-      html += `<div class="case" id="case-${c.n}">
-        <button aria-expanded="false" data-i="${i}"><span class="n">${c.n}</span><span class="t">${esc(c.t)}</span><span class="big">${esc(c.big)}</span></button>
-        <div class="body"><p class="lbl">${esc(c.big)} — ${esc(c.lbl)}</p>
-        <ul class="pts">${c.pts.map(x => `<li>${bold(x)}</li>`).join("")}</ul>
-        ${chips(c.stack)}</div></div>`;
-    });
-    return html;
-  },
-  dim_stack: () => `<p class="crumb">select * from dim_stack</p><h1>Tools</h1><p class="lede">What the projects are built with, from collecting data to sharing the result.</p>` +
-    STACK.map(([k, xs]) => `<div class="layer"><span>${k}</span>${chips(xs)}</div>`).join(""),
-  dim_domain: () => `<p class="crumb">select * from dim_domain</p><h1>Domains</h1><p class="lede">Where the data comes from, and which cases touch it.</p>` +
-    DOMAINS.map(([d, ns]) => `<div class="dom">${esc(d)}<span>${ns.map(n => `<a href="#dim_projects/${n}">${n}</a>`).join(" · ")}</span></div>`).join(""),
-  dim_contact: () => `<p class="crumb">select * from dim_contact</p><h1>Contact</h1><p class="lede">Open to a conversation about data engineering work.</p>
-    <div class="btns">${contactButtons()}</div>`
-};
-
-const panel = document.getElementById("panel");
-const nodes = [...document.querySelectorAll(".node")];
-
-function openCase(n) {
-  const el = document.getElementById("case-" + n);
-  if (!el) return;
-  el.classList.add("open");
-  el.querySelector("button").setAttribute("aria-expanded", "true");
-  el.scrollIntoView({block: "nearest"});
-}
-
-function show(hash) {
-  const [d, n] = (hash || "fact_wayne").split("/");
-  const key = VIEWS[d] ? d : "fact_wayne";
-  panel.innerHTML = VIEWS[key]();
-  nodes.forEach(el => el.classList.toggle("on", el.dataset.d === key));
-  document.querySelectorAll(".edge,.fk").forEach(el => el.classList.toggle("on", el.dataset.d === key));
-  if (n) openCase(n);
-}
-
-nodes.forEach(el => {
-  const go = () => { location.hash = el.dataset.d; };
-  el.addEventListener("click", go);
-  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-});
-
-panel.addEventListener("click", e => {
-  const b = e.target.closest(".case button");
-  if (!b) return;
-  const box = b.parentElement;
-  const open = box.classList.toggle("open");
-  b.setAttribute("aria-expanded", String(open));
-});
-
-window.addEventListener("hashchange", () => show(location.hash.slice(1)));
-show(location.hash.slice(1));
-</script>
+<footer><span>Project code is private · company and client names are anonymised</span><span>© Wayne</span></footer>
+</div>
 </body>
 </html>
