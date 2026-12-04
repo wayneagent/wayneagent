@@ -1,19 +1,35 @@
-<a href="https://wayneagent.github.io/wayneagent/"><img src="assets/banner.svg" alt="Ngo Chon Quang, Data Analyst. From ~20 data marts to the director's dashboard: end to end, on my own." width="720"></a>
+<a href="https://wayneagent.github.io/wayneagent/"><img src="assets/banner.svg" alt="Ngo Chon Quang, Data Analyst. From ~20 data marts to the director's dashboard." width="760"></a>
 
-**[Open the full portfolio →](https://wayneagent.github.io/wayneagent/)**
+**Ngo Chon Quang** · Data Analyst (Junior) · Ho Chi Minh City
 
-| | Project | Results |
-|:-:|:--|:--|
-| ★ | [Supplier sales dashboards](https://wayneagent.github.io/wayneagent/#featured-1) | **~1 day** of manual reporting I automated each month · **4 → 1** separate reports into one system · **0** errors across 271,654 orders checked |
-| ★ | [New product rollout tracker](https://wayneagent.github.io/wayneagent/#featured-2) | **4–6 h** of manual work removed every week · **3 → 1** crashing files into one dashboard · **740** products tracked every morning |
-| | [Delivery quality](https://wayneagent.github.io/wayneagent/#more) | I analysed **644,593** orders: **9.7%** arrived short · I traced the cause to stores: the warehouse shipped **96.2%** in full |
-| | [Marketplace research](https://wayneagent.github.io/wayneagent/#more) | My tools collect **~1,000** products in 1–2 minutes · **4** marketplaces in **1** comparable format |
-| | [Data health-check app](https://wayneagent.github.io/wayneagent/#more) | My app checks **12.5M** rows in **32 s** · I made it up to **84%** faster than the first version |
+I turn about 20 sets of business data into clear dashboards that directors use every day. I build the whole path myself: from collecting the data to training the people who use it.
 
-`Python` `SQL` `DuckDB` `dbt` `Dagster` `Playwright`
+**[Open the portfolio →](https://wayneagent.github.io/wayneagent/)** · **[Download CV](assets/Ngo_Chon_Quang_CV.pdf)**
 
-**Sample build:** [working demo of the supplier dashboards](https://wayneagent.github.io/wayneagent/demo/) (synthetic data)
+### Experience
 
-**Contact:** [LinkedIn](https://www.linkedin.com/in/ngo-wang-1a2267427) · [Zalo 0326 072 629](https://zalo.me/0326072629)
+| Company | Role | Period |
+|:--|:--|:--|
+| Bách Hóa Xanh | Data Analyst | Sep 2026 – Present |
+| ABA Global Trading | Data Analyst | — |
+| TARA Joint Stock Company | Data Analyst Intern | Jun – Aug 2026 |
 
-<sub>Project code is private; company and brand names are anonymised.</sub>
+### Work
+
+| Project | Company | Result |
+|:--|:--|:--|
+| [Supplier sales dashboards](https://wayneagent.github.io/wayneagent/#work-1) | Bách Hóa Xanh | ~1 day of manual reporting saved every month · 0 errors across 271,654 orders checked |
+| [New product rollout tracker](https://wayneagent.github.io/wayneagent/#work-2) | Bách Hóa Xanh | 4–6 h of Excel work removed every week · 740 products tracked every morning |
+| [Delivery quality](https://wayneagent.github.io/wayneagent/#more) | Bách Hóa Xanh | Studied 644,593 home deliveries: 9.7% arrived short · The warehouse shipped 96.2% in full, so the problem starts in stores |
+| [Marketplace research](https://wayneagent.github.io/wayneagent/#more) | ABA Global Trading | About 1,100 products collected every week · Collection pauses itself if key data goes missing |
+| [Daily order downloads](https://wayneagent.github.io/wayneagent/#more) | ABA Global Trading | Fully automatic with n8n · 2–3 hours saved every day |
+| [Invoice matching](https://wayneagent.github.io/wayneagent/#more) | ABA Global Trading | Automatic weekly downloads in Python · 2–3 hours saved every month |
+| [Data health-check app](https://wayneagent.github.io/wayneagent/#more) | Personal project | 12.5 million rows checked in 32 seconds |
+
+**Sample build:** [working demo of the supplier dashboards](https://wayneagent.github.io/wayneagent/demo/) (made-up data)
+
+`Python` `SQL` `Power BI` `dbt` `DuckDB` `Airflow` `n8n`
+
+**Contact:** [LinkedIn](https://www.linkedin.com/in/ngo-wang-1a2267427) · [Zalo 0326 072 629](https://zalo.me/0326072629) · [ngochonquang2003@gmail.com](mailto:ngochonquang2003@gmail.com)
+
+<sub>Supplier brand names are anonymised. Project code is private.</sub>
