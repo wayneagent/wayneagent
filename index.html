@@ -126,20 +126,20 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 .principles{flex:none;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ink);color:var(--paper);border:var(--rule)}
 .principles li{padding:clamp(8px,1.6vh,14px) 16px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-right:1px solid var(--paper)}
 .principles li:last-child{border-right:0}
-.about{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;border-top:var(--rule);padding-top:clamp(8px,1.6vh,14px)}
 .stack th[scope=row]{font-family:var(--head);font-weight:400;font-size:clamp(17px,2.9vh,26px);text-transform:uppercase;text-align:left;width:20%;padding:clamp(2px,.8vh,11px) 12px;border-bottom:var(--thin);vertical-align:middle;line-height:1}
 .stack td{vertical-align:middle;padding:clamp(2px,.8vh,11px) 12px}
 .stack th:nth-child(2){width:31%}
-.chips img{width:clamp(13px,1.9vh,16px);height:clamp(13px,1.9vh,16px);flex:none}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
 .chips li{display:inline-flex;align-items:center;gap:6px;border:var(--thin);padding:clamp(1px,.35vh,3px) 8px;font-size:clamp(11.5px,1.55vh,13px);font-weight:700;margin:0;background:var(--paper)}
-.skills th{text-align:left;font-size:var(--fs);padding:clamp(6px,1.5vh,13px) 12px clamp(6px,1.5vh,13px) 0;border-bottom:var(--thin);width:42%;vertical-align:top}
-.skills td{color:var(--grey);padding:clamp(6px,1.5vh,13px) 0;border-bottom:var(--thin);vertical-align:top}
-.edu{list-style:none;margin:0;padding:0}
-.edu li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 14px;padding:clamp(6px,1.5vh,13px) 0;border-bottom:var(--thin)}
-.edu span{grid-row:span 2;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
-.edu strong{font-size:var(--fs)}
-.edu small{font-size:clamp(11.5px,1.6vh,13.5px);color:var(--grey);line-height:1.4}
+.chips img{width:clamp(13px,1.9vh,16px);height:clamp(13px,1.9vh,16px);flex:none}
+.edu{flex:1;min-height:0;list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;border-top:var(--rule)}
+.edu li{display:grid;grid-template-columns:clamp(110px,15vw,190px) 170px minmax(0,1fr);align-items:center;gap:0 22px;border-bottom:var(--thin);padding:clamp(6px,1.4vh,14px) 0}
+.edu-logo{height:100%;max-height:clamp(44px,11vh,104px);display:flex;align-items:center;justify-content:center;padding:0 10px}
+.edu-logo img{max-height:100%;max-width:100%;object-fit:contain}
+.edu-when{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.edu-what h3{font-size:clamp(20px,3.6vh,32px)}
+.edu-what strong{display:block;margin-top:4px;font-size:var(--fs)}
+.edu-what small{display:block;margin-top:2px;font-size:clamp(11.5px,1.6vh,13.5px);color:var(--grey)}
 .contact{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,28px)}
 .contact h2{font-size:clamp(56px,14vh,150px)}
 .contact p{margin:0;font-size:clamp(15px,2.4vh,20px);max-width:46ch;line-height:1.5}
@@ -157,7 +157,8 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
  .side-foot{display:none}
  .main{padding:12px 14px 24px}
  .js .page{height:auto}
- .hero,.work-body,.about{grid-template-columns:1fr;gap:14px}
+ .hero,.work-body{grid-template-columns:1fr;gap:14px}
+ .edu li{grid-template-columns:84px minmax(0,1fr);gap:4px 14px;padding:12px 0}.edu-logo{grid-row:span 2;max-height:56px;padding:0}.edu-when{font-size:11px}
  .hero h1{font-size:clamp(36px,11vw,52px)}
  .sky{display:none}
  .hero{gap:0}
@@ -195,7 +196,7 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 <a href="#time"><span>06</span>Time saved</a>
 <a href="#how"><span>07</span>How I work</a>
 <a href="#stack"><span>08</span>Tech stack</a>
-<a href="#about"><span>09</span>Skills &amp; education</a>
+<a href="#about"><span>09</span>Education</a>
 <a href="#contact"><span>10</span>Contact</a>
 </nav>
 <div class="side-foot">
@@ -287,13 +288,10 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 </table></div>
 </section>
 
-<section class="page" id="about" data-title="Skills and education">
-<div class="top"><span class="crumb">09 / 10 — Skills &amp; education</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
-<div class="pagehead"><h2>Skills & education</h2><p>What I can do, and the tools I use for it.</p></div>
-<div class="about">
-<div><p class="label">What I do · Tools</p><table class="skills"><tbody><tr><th scope="row">Find the cause of a problem</th><td>Root-cause analysis (5 Whys), checks for unusual numbers</td></tr><tr><th scope="row">Collect and clean data</th><td>Python (pandas), SQL, web data collection, n8n</td></tr><tr><th scope="row">Organise data for reports</th><td>Star schema, Bronze / Silver / Gold layers, dbt, DuckDB, PostgreSQL, MySQL</td></tr><tr><th scope="row">Show the numbers</th><td>Power BI, Power Query, web dashboards</td></tr><tr><th scope="row">Run it on a schedule</th><td>Apache Airflow, Dagster, cron, GitHub Actions</td></tr><tr><th scope="row">Learning now</th><td>BigQuery, Google Cloud Storage, Parquet</td></tr></tbody></table></div>
-<div><p class="label">Education · Training · English</p><ul class="edu"><li><span>2021 – 2025</span><strong>University of Science – VNU Ho Chi Minh City</strong><small>Bachelor of Engineering, Electronics and Telecommunications (High-Quality Program) · GPA 3.14 / 4.0</small></li><li><span>Sep 2026 – Present</span><strong>Cybersoft</strong><small>Data Engineering: BigQuery, data loading, Bronze / Silver / Gold layers</small></li><li><span>Jul – Oct 2026</span><strong>Cybersoft</strong><small>Data Analyst Advanced: SQL, Python, Power BI</small></li><li><span>English</span><strong>IELTS Academic 5.5</strong><small>IDP</small></li></ul></div>
-</div>
+<section class="page" id="about" data-title="Education">
+<div class="top"><span class="crumb">09 / 10 — Education</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
+<div class="pagehead"><h2>Education</h2><p>Degree, training courses and English.</p></div>
+<ul class="edu"><li><div class="edu-logo"><img src="assets/logos/khtn.png" alt="University of Science – VNU Ho Chi Minh City logo"></div><div class="edu-when">2021 – 2025</div><div class="edu-what"><h3>University of Science – VNU Ho Chi Minh City</h3><strong>Bachelor of Engineering, Electronics and Telecommunications</strong><small>High-Quality Program · GPA 3.14 / 4.0</small></div></li><li><div class="edu-logo"><img src="assets/logos/cybersoft.png" alt="Cybersoft logo"></div><div class="edu-when">Sep 2026 – Present</div><div class="edu-what"><h3>Cybersoft</h3><strong>Data Engineering</strong><small>BigQuery, loading data, Bronze / Silver / Gold layers</small></div></li><li><div class="edu-logo"><img src="assets/logos/cybersoft.png" alt="Cybersoft logo"></div><div class="edu-when">Jul – Oct 2026</div><div class="edu-what"><h3>Cybersoft</h3><strong>Data Analyst Advanced</strong><small>SQL, Python, Power BI</small></div></li><li><div class="edu-logo"><img src="assets/logos/ielts.png" alt="IELTS Academic logo"></div><div class="edu-when">English</div><div class="edu-what"><h3>IELTS Academic</h3><strong>Overall band 5.5</strong><small>Test by IDP</small></div></li></ul>
 </section>
 
 <section class="page" id="contact" data-title="Contact">
