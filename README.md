@@ -10,8 +10,8 @@ I turn about 20 sets of business data into clear dashboards that directors use e
 
 | Company | Role | Period |
 |:--|:--|:--|
-| Bách Hóa Xanh | Data Analyst | Sep 2026 – Present |
-| ABA Global Trading | Data Analyst | May – Aug 2026 |
+| Bách Hóa Xanh | Business Data Analyst \| Data & BI Automation | Sep 2026 – Present |
+| ABA Global Trading | Data & Process Automation Analyst | May – Aug 2026 |
 | TARA Joint Stock Company | Data Analyst | Mar – May 2026 |
 
 ### Work
