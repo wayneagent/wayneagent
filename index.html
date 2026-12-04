@@ -99,6 +99,9 @@ h1 span{display:block;color:var(--gd)}
 .insight p:not(.lbl){margin:0;font-size:var(--fs);line-height:1.5}
 .flow{flex:none;border-top:var(--b);padding:clamp(8px,1.5vh,14px) 20px clamp(10px,1.8vh,16px);background:#F4F8F5}
 .flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.flow-lbl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.flow-lbl .demo{display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;background:var(--g);padding:3px 12px;box-shadow:2px 2px 0 var(--ink)}
+.flow-lbl .demo:hover{background:var(--w)}
 .flow li{position:relative;border:2px solid var(--ink);border-radius:10px;background:var(--w);padding:6px 10px}
 .flow li:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);font-weight:800}
 .flow li b{display:block;font-size:clamp(13px,1.7vh,15px)}
@@ -257,7 +260,7 @@ tbody tr:hover{background:#F3F8F4}
 <div><p class="lbl">Results</p><div class="res-grid"><div class="mini"><div class="v">~1 day</div><div class="l">of manual reporting I automated each month</div></div><div class="mini"><div class="v">4 → 1</div><div class="l">separate reports into one system</div></div><div class="mini"><div class="v">0</div><div class="l">errors across 271,654 orders checked</div></div><div class="mini"><div class="v">&lt; 2 weeks</div><div class="l">from request to launch</div></div></div></div>
 </div>
 <div class="insight"><i class="ti ti-bulb" aria-hidden="true"></i><div><p class="lbl">Insight I surfaced</p><p>My dashboard showed one brand&#x27;s product views down <b class="num">37%</b> and add-to-cart down <b class="num">39%</b>, while orders rose <b class="num">8%</b>. I read it as a traffic problem, not a conversion problem, and recommended pushing visibility instead of cutting prices.</p></div></div>
-<div class="flow"><p class="lbl">How it's built</p><ol><li><b>Sources</b><small>POS orders · GA4 events · product lists</small></li><li><b>Daily load</b><small>Parquet by day, customer details removed</small></li><li><b>Model</b><small>dbt: bronze → silver → gold</small></li><li><b>Check</b><small>62 independent re-checks + brand isolation</small></li><li><b>Publish</b><small>4 private pages · ~10 s each</small></li></ol></div>
+<div class="flow"><p class="lbl flow-lbl">How it's built<a class="demo" href="demo/" target="_blank" rel="noopener"><i class="ti ti-player-play" aria-hidden="true"></i>See a working demo (synthetic data)</a></p><ol><li><b>Sources</b><small>POS orders · GA4 events · product lists</small></li><li><b>Daily load</b><small>Parquet by day, customer details removed</small></li><li><b>Model</b><small>dbt: bronze → silver → gold</small></li><li><b>Check</b><small>62 independent re-checks + brand isolation</small></li><li><b>Publish</b><small>4 private pages · ~10 s each</small></li></ol></div>
 </article>
 </section>
 
@@ -270,7 +273,7 @@ tbody tr:hover{background:#F3F8F4}
 <div><p class="lbl">Results</p><div class="res-grid"><div class="mini"><div class="v">4–6 h</div><div class="l">of manual work removed every week</div></div><div class="mini"><div class="v">3 → 1</div><div class="l">crashing files into one dashboard</div></div><div class="mini"><div class="v">740</div><div class="l">products tracked every morning</div></div><div class="mini"><div class="v">&lt; 2 weeks</div><div class="l">from request to launch</div></div></div></div>
 </div>
 <div class="insight"><i class="ti ti-bulb" aria-hidden="true"></i><div><p class="lbl">Insight I surfaced</p><p>At one snapshot my tracker flagged <b class="num">67</b> products with no purchase order and <b class="num">21</b> waiting on suppliers, giving buyers a ready-made chase list.</p></div></div>
-<div class="flow"><p class="lbl">How it's built</p><ol><li><b>Sources</b><small>Store stock · transfer requests · supplier orders</small></li><li><b>Collect</b><small>Automated report downloads</small></li><li><b>Model</b><small>Parquet + DuckDB, star schema → one big table</small></li><li><b>Check</b><small>Automated quality gate before each update</small></li><li><b>Publish</b><small>One offline HTML dashboard</small></li></ol></div>
+<div class="flow"><p class="lbl flow-lbl">How it's built</p><ol><li><b>Sources</b><small>Store stock · transfer requests · supplier orders</small></li><li><b>Collect</b><small>Automated report downloads</small></li><li><b>Model</b><small>Parquet + DuckDB, star schema → one big table</small></li><li><b>Check</b><small>Automated quality gate before each update</small></li><li><b>Publish</b><small>One offline HTML dashboard</small></li></ol></div>
 </article>
 </section>
 

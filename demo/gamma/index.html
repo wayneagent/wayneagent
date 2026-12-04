@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamma Home · online sales (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#212C24;--muted:#485B4D;--g:#ABC9B4;--gd:#2B7840;--y:#D8CDB5;--p:#D6C7DF;--w:#FDFDFD;--b:3px solid var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:#E8F3EB}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:34px;font-weight:800}
+.tag{border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--w)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--w);border:var(--b);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:16px 18px}
+.grid{display:grid;gap:16px;margin-top:20px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi .l{font-size:13px;font-weight:600;color:var(--muted)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px}
+.two{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+h2{font-size:16px;margin:0 0 10px;font-weight:800}
+.chg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chg div{border:2px solid var(--ink);border-radius:10px;padding:10px}
+.chg b{display:block;font-size:22px}
+.up{color:var(--gd)}.down{color:#923E44}
+.fun div{margin:8px 0}
+.fun .bar{height:22px;border:2px solid var(--ink);border-radius:6px;background:var(--g)}
+.fun small{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+svg{width:100%;height:auto;display:block}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;background:var(--y);padding:8px;border-bottom:var(--b)}
+td{padding:8px;border-bottom:1px solid #B9D0BF}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+footer{margin-top:22px;font-size:12.5px;color:var(--muted);font-weight:600}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>Gamma Home</h1><p class="sub">Online sales dashboard · demo built on synthetic data · only this brand's data is on this page</p></div>
+<span class="tag">Last 30 days: 2026-11-01 → 2026-11-30</span>
+</header>
+
+<section class="grid kpis">
+<div class="card kpi"><div class="l">Revenue</div><div class="v">1.34B ₫</div></div>
+<div class="card kpi"><div class="l">Orders</div><div class="v">10,759</div></div>
+<div class="card kpi"><div class="l">Avg. basket</div><div class="v">124.11K ₫</div></div>
+<div class="card kpi"><div class="l">New customers</div><div class="v">4,857</div></div>
+</section>
+
+<section class="grid two">
+<div class="card">
+<h2>Daily revenue</h2>
+<svg viewBox="0 0 640 230" role="img" aria-label="Daily revenue from 2026-09-01 to 2026-11-30, between 10.19M ₫ and 22.01M ₫">
+<polyline points="0.0,156.6 7.1,87.1 14.2,151.4 21.3,186.0 28.4,78.9 35.6,85.3 42.7,165.8 49.8,178.4 56.9,156.5 64.0,136.9 71.1,146.1 78.2,71.0 85.3,104.0 92.4,151.5 99.6,165.5 106.7,125.1 113.8,118.5 120.9,147.1 128.0,80.8 135.1,100.2 142.2,116.9 149.3,162.9 156.4,190.1 163.6,201.4 170.7,177.1 177.8,5.0 184.9,93.9 192.0,158.5 199.1,206.0 206.2,135.3 213.3,105.7 220.4,179.5 227.6,132.2 234.7,111.5 241.8,132.6 248.9,133.8 256.0,148.0 263.1,139.2 270.2,112.4 277.3,86.0 284.4,50.5 291.6,175.6 298.7,168.7 305.8,108.0 312.9,151.7 320.0,132.2 327.1,113.3 334.2,132.2 341.3,211.7 348.4,127.8 355.6,155.8 362.7,162.0 369.8,204.0 376.9,155.4 384.0,122.0 391.1,140.6 398.2,117.3 405.3,105.1 412.4,132.1 419.6,153.2 426.7,75.7 433.8,141.6 440.9,155.2 448.0,214.6 455.1,182.3 462.2,158.1 469.3,158.1 476.4,109.7 483.6,166.7 490.7,225.0 497.8,218.7 504.9,92.6 512.0,180.4 519.1,126.8 526.2,143.5 533.3,91.0 540.4,92.1 547.6,142.4 554.7,187.4 561.8,217.7 568.9,144.7 576.0,145.4 583.1,147.2 590.2,187.3 597.3,146.3 604.4,131.2 611.6,176.8 618.7,149.5 625.8,167.0 632.9,85.3 640.0,175.5" fill="none" stroke="#2B7840" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+<div class="axis"><span>2026-09-01</span><span>low 10.19M ₫ · high 22.01M ₫</span><span>2026-11-30</span></div>
+</div>
+<div class="card">
+<h2>Last 30 days vs. the 30 before</h2>
+<div class="chg">
+<div><small>Product views</small><b class="down">-8%</b></div>
+<div><small>Add to cart</small><b class="down">-8%</b></div>
+<div><small>Orders</small><b class="down">-6%</b></div>
+</div>
+<h2 style="margin-top:16px">Shopper journey, last 30 days</h2>
+<div class="fun">
+<div><small><span>Viewed</span><span>89,709 · 100%</span></small><div class="bar" style="width:100%"></div></div>
+<div><small><span>Added to cart</span><span>12,030 · 13.4%</span></small><div class="bar" style="width:13.4%"></div></div>
+<div><small><span>Purchased</span><span>3,744 · 4.2%</span></small><div class="bar" style="width:4.2%"></div></div>
+</div>
+</div>
+</section>
+
+<section class="grid">
+<div class="card">
+<h2>Top 10 products by revenue</h2>
+<table>
+<thead><tr><th>#</th><th>SKU</th><th>Product</th><th style="text-align:right">Units</th><th style="text-align:right">Revenue</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>GA-004</td><td>Gamma Home Laundry 04</td><td class="n">956</td><td class="n">94.64M ₫</td></tr>
+<tr><td>2</td><td>GA-021</td><td>Gamma Home Surface care 21</td><td class="n">900</td><td class="n">89.10M ₫</td></tr>
+<tr><td>3</td><td>GA-019</td><td>Gamma Home Laundry 19</td><td class="n">884</td><td class="n">87.52M ₫</td></tr>
+<tr><td>4</td><td>GA-027</td><td>Gamma Home Surface care 27</td><td class="n">934</td><td class="n">73.79M ₫</td></tr>
+<tr><td>5</td><td>GA-020</td><td>Gamma Home Dishwash 20</td><td class="n">894</td><td class="n">70.63M ₫</td></tr>
+<tr><td>6</td><td>GA-028</td><td>Gamma Home Laundry 28</td><td class="n">891</td><td class="n">70.39M ₫</td></tr>
+<tr><td>7</td><td>GA-005</td><td>Gamma Home Dishwash 05</td><td class="n">886</td><td class="n">69.99M ₫</td></tr>
+<tr><td>8</td><td>GA-013</td><td>Gamma Home Laundry 13</td><td class="n">876</td><td class="n">69.20M ₫</td></tr>
+<tr><td>9</td><td>GA-029</td><td>Gamma Home Dishwash 29</td><td class="n">961</td><td class="n">56.70M ₫</td></tr>
+<tr><td>10</td><td>GA-017</td><td>Gamma Home Dishwash 17</td><td class="n">911</td><td class="n">53.75M ₫</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>Numbers re-checked independently before publishing: 2,912 checks, 0 differences.</footer>
+</div>
+</body>
+</html>

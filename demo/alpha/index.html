@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Care · online sales (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#212C24;--muted:#485B4D;--g:#ABC9B4;--gd:#2B7840;--y:#D8CDB5;--p:#D6C7DF;--w:#FDFDFD;--b:3px solid var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:#E8F3EB}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:34px;font-weight:800}
+.tag{border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--w)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--w);border:var(--b);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:16px 18px}
+.grid{display:grid;gap:16px;margin-top:20px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi .l{font-size:13px;font-weight:600;color:var(--muted)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px}
+.two{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+h2{font-size:16px;margin:0 0 10px;font-weight:800}
+.chg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chg div{border:2px solid var(--ink);border-radius:10px;padding:10px}
+.chg b{display:block;font-size:22px}
+.up{color:var(--gd)}.down{color:#923E44}
+.fun div{margin:8px 0}
+.fun .bar{height:22px;border:2px solid var(--ink);border-radius:6px;background:var(--g)}
+.fun small{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+svg{width:100%;height:auto;display:block}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;background:var(--y);padding:8px;border-bottom:var(--b)}
+td{padding:8px;border-bottom:1px solid #B9D0BF}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+footer{margin-top:22px;font-size:12.5px;color:var(--muted);font-weight:600}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>Alpha Care</h1><p class="sub">Online sales dashboard · demo built on synthetic data · only this brand's data is on this page</p></div>
+<span class="tag">Last 30 days: 2026-11-01 → 2026-11-30</span>
+</header>
+
+<section class="grid kpis">
+<div class="card kpi"><div class="l">Revenue</div><div class="v">1.30B ₫</div></div>
+<div class="card kpi"><div class="l">Orders</div><div class="v">13,593</div></div>
+<div class="card kpi"><div class="l">Avg. basket</div><div class="v">95.62K ₫</div></div>
+<div class="card kpi"><div class="l">New customers</div><div class="v">5,436</div></div>
+</section>
+
+<section class="grid two">
+<div class="card">
+<h2>Daily revenue</h2>
+<svg viewBox="0 0 640 230" role="img" aria-label="Daily revenue from 2026-09-01 to 2026-11-30, between 10.68M ₫ and 20.12M ₫">
+<polyline points="0.0,213.1 7.1,173.3 14.2,171.2 21.3,184.5 28.4,68.7 35.6,187.0 42.7,186.7 49.8,157.5 56.9,141.1 64.0,220.5 71.1,206.5 78.2,162.4 85.3,86.9 92.4,145.1 99.6,197.0 106.7,137.2 113.8,183.1 120.9,176.9 128.0,117.3 135.1,102.7 142.2,137.4 149.3,158.6 156.4,123.4 163.6,188.9 170.7,188.9 177.8,101.2 184.9,140.5 192.0,167.1 199.1,188.2 206.2,197.2 213.3,140.5 220.4,153.3 227.6,77.2 234.7,117.5 241.8,133.8 248.9,203.0 256.0,172.2 263.1,159.4 270.2,181.0 277.3,126.7 284.4,73.8 291.6,174.0 298.7,169.1 305.8,174.1 312.9,201.3 320.0,124.5 327.1,123.8 334.2,130.5 341.3,150.1 348.4,192.4 355.6,155.1 362.7,158.5 369.8,225.0 376.9,142.7 384.0,175.9 391.1,105.6 398.2,196.0 405.3,169.8 412.4,118.3 419.6,137.5 426.7,88.5 433.8,5.0 440.9,166.4 448.0,93.3 455.1,105.3 462.2,96.4 469.3,163.4 476.4,96.1 483.6,82.9 490.7,110.5 497.8,142.7 504.9,114.0 512.0,189.4 519.1,140.4 526.2,105.7 533.3,73.9 540.4,70.7 547.6,79.3 554.7,136.7 561.8,175.6 568.9,156.2 576.0,95.3 583.1,43.1 590.2,149.7 597.3,133.5 604.4,136.5 611.6,116.0 618.7,62.3 625.8,82.2 632.9,72.6 640.0,172.8" fill="none" stroke="#2B7840" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+<div class="axis"><span>2026-09-01</span><span>low 10.68M ₫ · high 20.12M ₫</span><span>2026-11-30</span></div>
+</div>
+<div class="card">
+<h2>Last 30 days vs. the 30 before</h2>
+<div class="chg">
+<div><small>Product views</small><b class="down">-37%</b></div>
+<div><small>Add to cart</small><b class="down">-40%</b></div>
+<div><small>Orders</small><b class="up">+6%</b></div>
+</div>
+<h2 style="margin-top:16px">Shopper journey, last 30 days</h2>
+<div class="fun">
+<div><small><span>Viewed</span><span>77,799 · 100%</span></small><div class="bar" style="width:100%"></div></div>
+<div><small><span>Added to cart</span><span>9,891 · 12.7%</span></small><div class="bar" style="width:12.7%"></div></div>
+<div><small><span>Purchased</span><span>5,866 · 7.5%</span></small><div class="bar" style="width:7.5%"></div></div>
+</div>
+</div>
+</section>
+
+<section class="grid">
+<div class="card">
+<h2>Top 10 products by revenue</h2>
+<table>
+<thead><tr><th>#</th><th>SKU</th><th>Product</th><th style="text-align:right">Units</th><th style="text-align:right">Revenue</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>AL-019</td><td>Alpha Care Oral care 19</td><td class="n">1,181</td><td class="n">116.92M ₫</td></tr>
+<tr><td>2</td><td>AL-017</td><td>Alpha Care Hair care 17</td><td class="n">1,276</td><td class="n">100.80M ₫</td></tr>
+<tr><td>3</td><td>AL-009</td><td>Alpha Care Skin care 09</td><td class="n">1,255</td><td class="n">99.14M ₫</td></tr>
+<tr><td>4</td><td>AL-023</td><td>Alpha Care Hair care 23</td><td class="n">1,173</td><td class="n">92.67M ₫</td></tr>
+<tr><td>5</td><td>AL-028</td><td>Alpha Care Oral care 28</td><td class="n">1,240</td><td class="n">73.16M ₫</td></tr>
+<tr><td>6</td><td>AL-024</td><td>Alpha Care Skin care 24</td><td class="n">1,198</td><td class="n">70.68M ₫</td></tr>
+<tr><td>7</td><td>AL-003</td><td>Alpha Care Skin care 03</td><td class="n">1,312</td><td class="n">59.70M ₫</td></tr>
+<tr><td>8</td><td>AL-020</td><td>Alpha Care Hair care 20</td><td class="n">1,263</td><td class="n">57.47M ₫</td></tr>
+<tr><td>9</td><td>AL-025</td><td>Alpha Care Oral care 25</td><td class="n">1,242</td><td class="n">56.51M ₫</td></tr>
+<tr><td>10</td><td>AL-027</td><td>Alpha Care Skin care 27</td><td class="n">1,304</td><td class="n">41.73M ₫</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>Numbers re-checked independently before publishing: 2,912 checks, 0 differences.</footer>
+</div>
+</body>
+</html>

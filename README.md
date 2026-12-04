@@ -12,6 +12,8 @@
 
 `Python` `SQL` `DuckDB` `dbt` `Dagster` `Playwright`
 
+**Sample build:** [working demo of the supplier dashboards](https://wayneagent.github.io/wayneagent/demo/) (synthetic data)
+
 **Contact:** [LinkedIn](https://www.linkedin.com/in/ngo-wang-1a2267427) · [Zalo 0326 072 629](https://zalo.me/0326072629)
 
 <sub>Project code is private; company and brand names are anonymised.</sub>

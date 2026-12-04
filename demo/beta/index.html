@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta Foods · online sales (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#212C24;--muted:#485B4D;--g:#ABC9B4;--gd:#2B7840;--y:#D8CDB5;--p:#D6C7DF;--w:#FDFDFD;--b:3px solid var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:#E8F3EB}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:34px;font-weight:800}
+.tag{border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--w)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--w);border:var(--b);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:16px 18px}
+.grid{display:grid;gap:16px;margin-top:20px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi .l{font-size:13px;font-weight:600;color:var(--muted)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px}
+.two{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+h2{font-size:16px;margin:0 0 10px;font-weight:800}
+.chg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chg div{border:2px solid var(--ink);border-radius:10px;padding:10px}
+.chg b{display:block;font-size:22px}
+.up{color:var(--gd)}.down{color:#923E44}
+.fun div{margin:8px 0}
+.fun .bar{height:22px;border:2px solid var(--ink);border-radius:6px;background:var(--g)}
+.fun small{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+svg{width:100%;height:auto;display:block}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;background:var(--y);padding:8px;border-bottom:var(--b)}
+td{padding:8px;border-bottom:1px solid #B9D0BF}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+footer{margin-top:22px;font-size:12.5px;color:var(--muted);font-weight:600}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>Beta Foods</h1><p class="sub">Online sales dashboard · demo built on synthetic data · only this brand's data is on this page</p></div>
+<span class="tag">Last 30 days: 2026-11-01 → 2026-11-30</span>
+</header>
+
+<section class="grid kpis">
+<div class="card kpi"><div class="l">Revenue</div><div class="v">1.57B ₫</div></div>
+<div class="card kpi"><div class="l">Orders</div><div class="v">13,434</div></div>
+<div class="card kpi"><div class="l">Avg. basket</div><div class="v">117.01K ₫</div></div>
+<div class="card kpi"><div class="l">New customers</div><div class="v">5,366</div></div>
+</section>
+
+<section class="grid two">
+<div class="card">
+<h2>Daily revenue</h2>
+<svg viewBox="0 0 640 230" role="img" aria-label="Daily revenue from 2026-09-01 to 2026-11-30, between 11.77M ₫ and 23.22M ₫">
+<polyline points="0.0,145.0 7.1,107.2 14.2,74.6 21.3,98.2 28.4,6.7 35.6,34.7 42.7,106.5 49.8,174.2 56.9,71.0 64.0,105.6 71.1,202.8 78.2,97.8 85.3,96.3 92.4,125.9 99.6,137.1 106.7,139.0 113.8,72.7 120.9,177.1 128.0,61.0 135.1,74.3 142.2,66.6 149.3,131.1 156.4,123.2 163.6,187.0 170.7,119.5 177.8,121.2 184.9,5.0 192.0,101.4 199.1,169.9 206.2,108.1 213.3,100.8 220.4,64.0 227.6,141.6 234.7,64.8 241.8,128.0 248.9,158.4 256.0,154.4 263.1,126.0 270.2,127.1 277.3,84.6 284.4,50.9 291.6,133.6 298.7,135.4 305.8,92.9 312.9,93.3 320.0,83.4 327.1,49.6 334.2,62.5 341.3,146.2 348.4,146.0 355.6,178.6 362.7,113.5 369.8,142.1 376.9,121.4 384.0,51.2 391.1,142.3 398.2,98.2 405.3,109.8 412.4,139.0 419.6,179.0 426.7,14.5 433.8,124.8 440.9,174.1 448.0,148.3 455.1,108.8 462.2,119.3 469.3,147.2 476.4,43.5 483.6,159.8 490.7,225.0 497.8,168.2 504.9,144.3 512.0,193.8 519.1,150.6 526.2,149.5 533.3,108.6 540.4,69.8 547.6,186.6 554.7,127.4 561.8,151.1 568.9,109.0 576.0,136.6 583.1,96.0 590.2,193.6 597.3,128.4 604.4,192.9 611.6,131.6 618.7,129.7 625.8,103.2 632.9,130.9 640.0,126.9" fill="none" stroke="#2B7840" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+<div class="axis"><span>2026-09-01</span><span>low 11.77M ₫ · high 23.22M ₫</span><span>2026-11-30</span></div>
+</div>
+<div class="card">
+<h2>Last 30 days vs. the 30 before</h2>
+<div class="chg">
+<div><small>Product views</small><b class="down">-7%</b></div>
+<div><small>Add to cart</small><b class="down">-8%</b></div>
+<div><small>Orders</small><b class="down">-7%</b></div>
+</div>
+<h2 style="margin-top:16px">Shopper journey, last 30 days</h2>
+<div class="fun">
+<div><small><span>Viewed</span><span>118,885 · 100%</span></small><div class="bar" style="width:100%"></div></div>
+<div><small><span>Added to cart</span><span>15,847 · 13.3%</span></small><div class="bar" style="width:13.3%"></div></div>
+<div><small><span>Purchased</span><span>4,924 · 4.1%</span></small><div class="bar" style="width:4.1%"></div></div>
+</div>
+</div>
+</section>
+
+<section class="grid">
+<div class="card">
+<h2>Top 10 products by revenue</h2>
+<table>
+<thead><tr><th>#</th><th>SKU</th><th>Product</th><th style="text-align:right">Units</th><th style="text-align:right">Revenue</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>BE-007</td><td>Beta Foods Noodles 07</td><td class="n">1,174</td><td class="n">116.23M ₫</td></tr>
+<tr><td>2</td><td>BE-023</td><td>Beta Foods Sauces 23</td><td class="n">1,149</td><td class="n">113.75M ₫</td></tr>
+<tr><td>3</td><td>BE-001</td><td>Beta Foods Noodles 01</td><td class="n">1,181</td><td class="n">93.30M ₫</td></tr>
+<tr><td>4</td><td>BE-009</td><td>Beta Foods Snacks 09</td><td class="n">1,162</td><td class="n">91.80M ₫</td></tr>
+<tr><td>5</td><td>BE-021</td><td>Beta Foods Snacks 21</td><td class="n">1,119</td><td class="n">88.40M ₫</td></tr>
+<tr><td>6</td><td>BE-012</td><td>Beta Foods Snacks 12</td><td class="n">1,281</td><td class="n">75.58M ₫</td></tr>
+<tr><td>7</td><td>BE-003</td><td>Beta Foods Snacks 03</td><td class="n">1,250</td><td class="n">73.75M ₫</td></tr>
+<tr><td>8</td><td>BE-004</td><td>Beta Foods Noodles 04</td><td class="n">1,247</td><td class="n">73.57M ₫</td></tr>
+<tr><td>9</td><td>BE-026</td><td>Beta Foods Sauces 26</td><td class="n">1,216</td><td class="n">71.74M ₫</td></tr>
+<tr><td>10</td><td>BE-027</td><td>Beta Foods Snacks 27</td><td class="n">1,190</td><td class="n">70.21M ₫</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>Numbers re-checked independently before publishing: 2,912 checks, 0 differences.</footer>
+</div>
+</body>
+</html>
