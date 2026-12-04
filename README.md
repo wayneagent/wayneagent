@@ -11,8 +11,8 @@ I turn about 20 sets of business data into clear dashboards that directors use e
 | Company | Role | Period |
 |:--|:--|:--|
 | Bách Hóa Xanh | Data Analyst | Sep 2026 – Present |
-| ABA Global Trading | Data Analyst | — |
-| TARA Joint Stock Company | Data Analyst Intern | Jun – Aug 2026 |
+| ABA Global Trading | Data Analyst | May – Aug 2026 |
+| TARA Joint Stock Company | Data Analyst | Mar – May 2026 |
 
 ### Work
 
