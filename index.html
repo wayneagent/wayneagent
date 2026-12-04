@@ -51,7 +51,10 @@ svg{width:100%;height:auto;display:block}
 .case .body{display:none;padding:0 0 18px 38px}
 .case.open .body{display:block}
 .case .lbl{font-size:13px;color:var(--muted);margin:-6px 0 14px}
-.story{font-size:15px;line-height:1.65;margin:0;max-width:60ch}
+.pts{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.pts li{margin:0 0 6px}
+.pts li::marker{color:var(--faint)}
+.pts strong{color:var(--ink);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chip{font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 7px}
 .layer{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -138,26 +141,54 @@ const CV_URL = "";
 const GITHUB_URL = "https://github.com/wayneagent";
 
 const CASES = [
-  {group:"retail", n:"01", t:"Supplier sales dashboards", big:"0", lbl:"differences found when 271,654 orders were checked",
-   story:"Four big consumer-goods brands each had their own online sales report, rebuilt by hand in Excel, and the way numbers were counted drifted from one brand to the next. I replaced them with one automated system that updates every day. Each brand sees only its own data, and every figure is re-checked before it goes out.",
+  {group:"retail", n:"01", t:"Supplier sales dashboards", big:"0", lbl:"differences from source data across 271,654 orders checked",
+   pts:["Before: four big consumer-goods brands each had a separate sales report, exported and merged by hand in Excel, and the numbers did not match.",
+        "Built one automated system that refreshes every day and gives each brand its own private dashboard.",
+        "**4 separate projects → 1** shared system: a rule fixed once is fixed for every brand.",
+        "**0 differences** from source data across **271,654 orders**, re-checked automatically before every update.",
+        "Publishing a brand's dashboard takes **about 10 seconds**.",
+        "Faster decisions: one brand saw product views **−37%** but orders **+8%**, so the team pushed traffic instead of cutting prices."],
    stack:["Python","DuckDB","dbt","GA4","Cloudflare Workers"]},
-  {group:"retail", n:"02", t:"New product rollout tracker", big:"900", lbl:"new products followed from supplier order to store",
-   story:"A retail chain was adding about 900 new products to its stores and tracking them in Excel files so large they crashed. Leaders could not see which items were stuck. I built one dashboard that shows where every product is, from supplier order to warehouse to store, and flags items nobody has ordered yet.",
+  {group:"retail", n:"02", t:"New product rollout tracker", big:"4–6 h", lbl:"of manual Excel work removed every week",
+   pts:["Before: directors followed **740** new shop-in-shop products across **3 separate Excel files** that kept crashing.",
+        "Built one dashboard showing where every product stands (not ordered, waiting for supplier, in warehouse, on the way, live online) and flagging the ones stuck.",
+        "**4–6 hours a week** of manual updates → fully automatic, **over 200 hours a year** saved.",
+        "**3 files → 1** dashboard; yesterday's full data is ready every morning, and the refresh runs in **a few seconds**.",
+        "Products live online rose from **81.4% to 86.1%** while the team used the tracker, beating the **85%** target."],
    stack:["Python","DuckDB","Parquet","Playwright"]},
-  {group:"retail", n:"03", t:"Delivery quality", big:"4 levels", lbl:"from region down to each store, showing where orders arrive short",
-   story:"The delivery team needed an independent view of orders that arrived late or with items missing. I turned their raw order reports into dashboards that show where shortages happen, by region, manager and store, and how reliably warehouses restock stores on time and in full. No customer personal details are kept.",
+  {group:"retail", n:"03", t:"Delivery quality", big:"9.7%", lbl:"of home deliveries arrived with items missing: 3.7× more common than late delivery",
+   pts:["Before: the delivery department knew orders arrived short but could not see where or why.",
+        "Analysed **644,593 home-delivery orders** and built dashboards that break the problem down by region, manager and store.",
+        "The central warehouse shipped **96.2%** in full, so the fix belongs in store operations, not the warehouse.",
+        "Found a blind spot: in-store pickup had the highest shortage rate (**10.7%**) but sat outside the KPI; counting it captures **~24% more** short orders.",
+        "Warehouse-to-store transfers: **96.1%** on time and in full (target 95%). Evening orders are **17%** of volume but **61%** of failures, a clear place to act."],
    stack:["Python","DuckDB","Pandas"]},
-  {group:"market research", n:"04", t:"Marketplace research", big:"4", lbl:"online marketplaces compared side by side",
-   story:"Choosing which products to sell meant browsing Shopee, Lazada, TikTok Shop and Amazon by hand. I built tools that collect product listings, with price, sales and seller, into one consistent Excel format, saved by date so each month can be compared with the last. About 1,000 products take 1–2 minutes.",
+  {group:"market research", n:"04", t:"Marketplace research", big:"1,000", lbl:"products collected in 1–2 minutes",
+   pts:["Before: choosing products to sell meant checking Shopee, Lazada, TikTok Shop and Amazon listings by hand.",
+        "Built tools that collect price, sales and seller for each product into one Excel format, saved by date for month-to-month comparison.",
+        "About **1,000 products in 1–2 minutes** on TikTok Shop; **200 products in 15–30 seconds** on Lazada.",
+        "**4 marketplaces, 1 format**, so the same product can be compared across platforms.",
+        "Reviewer personal data removed before anything is saved."],
    stack:["Python","Playwright","pytest"]},
-  {group:"tools", n:"05", t:"Data health-check app", big:"32 s", lbl:"to check a file of 12.5 million rows (Excel stops at about 1 million)",
-   story:"Before any analysis, raw data has to be checked for errors, which is slow in Excel and impossible for very large files. I built a desktop app that checks a file in seconds and points out hidden problems, such as product codes with invisible spaces that quietly break reports.",
+  {group:"tools", n:"05", t:"Data health-check app", big:"12×", lbl:"more rows than Excel can open, checked in 32 seconds",
+   pts:["Before: raw data was checked in Excel, which is slow and stops at about 1 million rows.",
+        "Built a desktop app that checks a file, finds errors and suggests fixes in seconds.",
+        "A **12.5 million-row** file (**3.4 GB**) checked in **32 seconds**.",
+        "Later versions: **37% faster** overall (51 s → 32 s); data-model checks **84% faster** (35.6 s → 5.8 s).",
+        "Caught product codes with invisible trailing spaces, an error that silently breaks reports and cannot be seen in Excel."],
    stack:["Python","DuckDB","pytest"]},
-  {group:"tools", n:"06", t:"VAT invoice automation", big:"< 2 s", lbl:"per download, instead of 30+ seconds by hand",
-   story:"Accountants downloaded VAT invoices from the tax portal by hand, one month at a time, across three invoice types. I automated the downloads and merged everything into one master spreadsheet with duplicates removed, so the records stay up to date without retyping.",
+  {group:"tools", n:"06", t:"VAT invoice automation", big:"93%", lbl:"faster per download: 30+ seconds by hand → under 2 seconds",
+   pts:["Before: accountants downloaded VAT invoices from the tax portal by hand, at most 31 days per search, across 3 invoice types.",
+        "Built a tool that signs in once a day, downloads every month and invoice type, and merges them into one master spreadsheet.",
+        "Each download takes **under 2 seconds** instead of **30+ seconds** of clicking: **over 93% faster**.",
+        "Duplicates removed automatically; accountants' own notes in the master file are kept.",
+        "**Thousands of invoices a month** handled with no retyping."],
    stack:["Python","Playwright","Pandas"]},
   {group:"tools", n:"07", t:"Meeting assistant", big:"100%", lbl:"of meetings saved with notes, automatically",
-   story:"Meeting notes were typed up and filed by hand after every call. I built an app that records the meeting, writes the transcript, recognises who is speaking, and saves tidy minutes to Google Drive on its own.",
+   pts:["Before: meeting notes were typed and filed by hand after every call.",
+        "Built an app that records, transcribes, recognises each speaker by voice and writes the minutes.",
+        "Live transcript in about **0.3 seconds**; a speaker recognised in **under 15 ms**.",
+        "**100%** of meetings get a dated Google Drive folder and formatted minutes, with no manual filing."],
    stack:["Python","FastAPI","SQLite","Gemini API"]}
 ];
 
@@ -187,6 +218,7 @@ const contactButtons = () => {
   out.push(`<a class="btn${out.length ? "" : " primary"}" href="${GITHUB_URL}" target="_blank" rel="noopener">GitHub</a>`);
   return out.join("");
 };
+const bold = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 const chips = xs => `<div class="chips">${xs.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>`;
 
 const VIEWS = {
@@ -198,14 +230,14 @@ const VIEWS = {
     <div class="rule"><span>02</span><p>Customer privacy by default<small>Names, phone numbers and addresses are removed as soon as data comes in.</small></p></div>
     <div class="rule"><span>03</span><p>Build once, reuse<small>One design serves many teams; only the settings change.</small></p></div>`,
   dim_projects: () => {
-    let html = `<p class="crumb">select * from dim_projects</p><h1>7 projects</h1><p class="lede">The problem, what I built, and what changed.</p>`;
+    let html = `<p class="crumb">select * from dim_projects</p><h1>7 projects</h1><p class="lede">What was slow or broken, what I built, and the measured result.</p>`;
     let g = "";
     CASES.forEach((c, i) => {
       if (c.group !== g) { g = c.group; html += `<p class="group">${esc(g)}</p>`; }
       html += `<div class="case" id="case-${c.n}">
         <button aria-expanded="false" data-i="${i}"><span class="n">${c.n}</span><span class="t">${esc(c.t)}</span><span class="big">${esc(c.big)}</span></button>
         <div class="body"><p class="lbl">${esc(c.big)} — ${esc(c.lbl)}</p>
-        <p class="story">${esc(c.story)}</p>
+        <ul class="pts">${c.pts.map(x => `<li>${bold(x)}</li>`).join("")}</ul>
         ${chips(c.stack)}</div></div>`;
     });
     return html;

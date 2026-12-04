@@ -11,12 +11,12 @@
 
 | | Project | Result |
 |--:|:--|:--|
-| 01 | [Supplier sales dashboards](https://wayneagent.github.io/wayneagent/#dim_projects/01) | **0** differences across 271,654 orders checked |
-| 02 | [New product rollout tracker](https://wayneagent.github.io/wayneagent/#dim_projects/02) | **900** new products followed to the store |
-| 03 | [Delivery quality](https://wayneagent.github.io/wayneagent/#dim_projects/03) | **4 levels**, from region down to each store |
-| 04 | [Marketplace research](https://wayneagent.github.io/wayneagent/#dim_projects/04) | **4** online marketplaces side by side |
-| 05 | [Data health-check app](https://wayneagent.github.io/wayneagent/#dim_projects/05) | **32 s** to check 12.5 million rows |
-| 06 | [VAT invoice automation](https://wayneagent.github.io/wayneagent/#dim_projects/06) | **< 2 s** per download, was 30+ s |
+| 01 | [Supplier sales dashboards](https://wayneagent.github.io/wayneagent/#dim_projects/01) | 4 manual reports → **1** automated system · **0** differences across 271,654 orders |
+| 02 | [New product rollout tracker](https://wayneagent.github.io/wayneagent/#dim_projects/02) | **4–6 h/week** of Excel work removed · online availability **81.4% → 86.1%** |
+| 03 | [Delivery quality](https://wayneagent.github.io/wayneagent/#dim_projects/03) | **644,593** orders analysed · found the **9.7%** shortage starts in stores |
+| 04 | [Marketplace research](https://wayneagent.github.io/wayneagent/#dim_projects/04) | **~1,000** products collected in 1–2 minutes |
+| 05 | [Data health-check app](https://wayneagent.github.io/wayneagent/#dim_projects/05) | **12.5 million** rows checked in 32 s · up to **84%** faster |
+| 06 | [VAT invoice automation](https://wayneagent.github.io/wayneagent/#dim_projects/06) | **93%** faster per download · thousands of invoices a month |
 | 07 | [Meeting assistant](https://wayneagent.github.io/wayneagent/#dim_projects/07) | **100%** of meetings filed automatically |
 
 `Python` `SQL` `DuckDB` `dbt` `Dagster` `Playwright`
