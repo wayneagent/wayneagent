@@ -32,4 +32,4 @@ I turn about 20 sets of business data into clear dashboards that directors use e
 
 **Contact:** [LinkedIn](https://www.linkedin.com/in/ngo-wang-1a2267427) · [Zalo 0326 072 629](https://zalo.me/0326072629) · [ngochonquang2003@gmail.com](mailto:ngochonquang2003@gmail.com)
 
-<sub>Supplier brand names are anonymised. Project code is private.</sub>
+<sub>Supplier brand names are anonymised. Project code is private. Tool icons: Simple Icons (CC0), Tabler Icons (MIT), Devicon (MIT).</sub>
