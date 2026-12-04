@@ -191,7 +191,7 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
  .js .page{height:auto}
  .hero,.work-body{grid-template-columns:1fr;gap:14px}
  .edu li{grid-template-columns:84px minmax(0,1fr);gap:4px 14px;padding:12px 0}.edu-logo{grid-row:span 2;max-height:56px;padding:0}.edu-when{font-size:11px}
- .hero h1{font-size:clamp(36px,11vw,52px)}
+ .hero h1{font-size:clamp(28px,min(8vw,9svh),40px);line-height:.98}
  .sky{display:none}
  .hero{gap:0}
  .kpis{grid-template-columns:1fr 1fr}
@@ -211,10 +211,14 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
  .more,.more tbody,.more tr,.more td,.stack,.stack tbody,.stack tr,.stack td,.stack th{display:block;width:100%!important}.more thead,.stack thead{display:none}
  .stack tr{border-bottom:var(--rule);padding:8px 0}.stack th,.stack td{border:0!important;padding:3px 0!important}
  .more tr{border-bottom:var(--rule);padding:6px 0}.more td{border:0;padding:4px 0}
- .hbar{width:70px}
+ .hbar{display:block;width:100%;max-width:120px;margin:4px 0 6px}
+ .hbar+b{white-space:nowrap}
  .steps{grid-template-columns:1fr 1fr}.steps li{border-right:var(--thin)!important;border-bottom:var(--thin)!important}.steps li:nth-child(2n){border-right:0!important}
  .principles{grid-template-columns:1fr}.principles li{border-right:0;border-bottom:1px solid var(--paper)}
- .contact h2{font-size:64px}
+ .contact h2{font-size:clamp(40px,min(13vw,14svh),64px)}
+ .total{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}
+ .total b{font-size:clamp(30px,9vw,40px)}
+ .total p{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
