@@ -51,9 +51,7 @@ svg{width:100%;height:auto;display:block}
 .case .body{display:none;padding:0 0 18px 38px}
 .case.open .body{display:block}
 .case .lbl{font-size:13px;color:var(--muted);margin:-6px 0 14px}
-.star{display:grid;grid-template-columns:18px 1fr;gap:6px 10px;font-size:14px;line-height:1.5;margin:0}
-.star dt{font:500 12px var(--mono);color:var(--accent);padding-top:2px}
-.star dd{margin:0}
+.story{font-size:15px;line-height:1.65;margin:0;max-width:60ch}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chip{font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 7px}
 .layer{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -105,12 +103,12 @@ footer{margin-top:40px;font:12px var(--mono);color:var(--faint);display:flex;jus
 <text class="row" x="44" y="110">python · sql</text>
 <text class="row" x="44" y="130">duckdb · dbt</text>
 </g>
-<g class="node" data-d="dim_projects" tabindex="0" role="button" aria-label="dim_projects: seven case studies">
+<g class="node" data-d="dim_projects" tabindex="0" role="button" aria-label="dim_projects: seven projects">
 <rect class="box" x="440" y="60" width="170" height="92" rx="6"/>
 <path class="head" d="M440 66a6 6 0 0 1 6-6h158a6 6 0 0 1 6 6v24H440z"/>
 <text class="title" x="454" y="80">dim_projects</text>
-<text class="row" x="454" y="110">7 cases</text>
-<text class="row" x="454" y="130">STAR format</text>
+<text class="row" x="454" y="110">7 projects</text>
+<text class="row" x="454" y="130">problem → result</text>
 </g>
 <g class="node" data-d="dim_domain" tabindex="0" role="button" aria-label="dim_domain: business domains">
 <rect class="box" x="30" y="368" width="170" height="92" rx="6"/>
@@ -140,66 +138,45 @@ const CV_URL = "";
 const GITHUB_URL = "https://github.com/wayneagent";
 
 const CASES = [
-  {group:"retail data platform", n:"01", t:"Supplier dashboards", big:"0", lbl:"KPI variance across 271,654 reconciled orders",
-   s:"Each supplier's online dashboard was its own project, rebuilt by hand in Excel.",
-   tk:"Serve four FMCG suppliers from one codebase, each seeing only its own data.",
-   a:"POS + GA4 → daily Parquet → dbt bronze / silver / gold → one shared template.",
-   r:"62 independent cross-checks gate every release; a deploy takes about 10 seconds.",
+  {group:"retail", n:"01", t:"Supplier sales dashboards", big:"0", lbl:"differences found when 271,654 orders were checked",
+   story:"Four big consumer-goods brands each had their own online sales report, rebuilt by hand in Excel, and the way numbers were counted drifted from one brand to the next. I replaced them with one automated system that updates every day. Each brand sees only its own data, and every figure is re-checked before it goes out.",
    stack:["Python","DuckDB","dbt","GA4","Cloudflare Workers"]},
-  {group:"retail data platform", n:"02", t:"Supply-chain tracker", big:"16/16", lbl:"data-quality checks pass before every release",
-   s:"A shop-in-shop rollout was tracked in Excel files too large to open.",
-   tk:"Show leadership where every listed SKU sits across five supply-chain stages.",
-   a:"Medallion pipeline on Parquet + DuckDB, star schema into one big table.",
-   r:"About 900 SKUs followed from hub to purchase order in one offline dashboard.",
-   stack:["Python","DuckDB","Parquet","Playwright","Kimball"]},
-  {group:"retail data platform", n:"03", t:"Delivery quality", big:"170", lbl:"metrics per store, packed into one offline HTML file",
-   s:"The delivery team had no independent view of short-shipped or late orders.",
-   tk:"Break shortages down by region, area manager and store; audit hub-to-store transfers.",
-   a:"Parsed a ~1 GB export sheet by sheet in parallel; galaxy schema with three facts.",
-   r:"Three dashboards with store-level drill-down; personal-data columns blocked before deploy.",
-   stack:["Python","DuckDB","Pandas","Parquet"]},
-  {group:"market data", n:"04", t:"Marketplace research crawlers", big:"4", lbl:"marketplaces in one comparable snapshot format",
-   s:"Product sourcing relied on browsing marketplace listings by hand.",
-   tk:"Turn Shopee, Lazada, TikTok Shop and Amazon into dated, comparable snapshots.",
-   a:"One layered layout per platform: config-driven scope, immutable raw JSON, parsers, Excel output.",
-   r:"About 1,000 products in 1–2 minutes; reviewer personal data dropped before disk.",
-   stack:["Python","Playwright","YAML config","pytest"]},
-  {group:"tools", n:"05", t:"Data Profiler", big:"32 s", lbl:"to compile and profile a 3.4 GB, 12.5M-row CSV",
-   s:"Raw files were inspected in Excel before modeling: slow, with blind spots.",
-   tk:"Profile, find the grain and check a Kimball model on files larger than RAM.",
-   a:"Desktop app on DuckDB: Parquet compile, three-pass profiling, sketches above 20M rows.",
-   r:"Down from 51 s; surfaced padded product codes that silently broke joins.",
-   stack:["Python","DuckDB","CustomTkinter","pytest"]},
-  {group:"tools", n:"06", t:"VAT invoice automation", big:"< 2 s", lbl:"per download batch, versus 30+ s by hand",
-   s:"Accountants pulled VAT invoices by hand: 31 days per query, three invoice types.",
-   tk:"Keep one deduplicated master ledger current without manual downloads.",
-   a:"Session reuse, date-range chunking, direct export with UI fallback, key-based dedup.",
-   r:"Thousands of invoices a month merged into master workbooks, no re-keying.",
+  {group:"retail", n:"02", t:"New product rollout tracker", big:"900", lbl:"new products followed from supplier order to store",
+   story:"A retail chain was adding about 900 new products to its stores and tracking them in Excel files so large they crashed. Leaders could not see which items were stuck. I built one dashboard that shows where every product is, from supplier order to warehouse to store, and flags items nobody has ordered yet.",
+   stack:["Python","DuckDB","Parquet","Playwright"]},
+  {group:"retail", n:"03", t:"Delivery quality", big:"4 levels", lbl:"from region down to each store, showing where orders arrive short",
+   story:"The delivery team needed an independent view of orders that arrived late or with items missing. I turned their raw order reports into dashboards that show where shortages happen, by region, manager and store, and how reliably warehouses restock stores on time and in full. No customer personal details are kept.",
+   stack:["Python","DuckDB","Pandas"]},
+  {group:"market research", n:"04", t:"Marketplace research", big:"4", lbl:"online marketplaces compared side by side",
+   story:"Choosing which products to sell meant browsing Shopee, Lazada, TikTok Shop and Amazon by hand. I built tools that collect product listings, with price, sales and seller, into one consistent Excel format, saved by date so each month can be compared with the last. About 1,000 products take 1–2 minutes.",
+   stack:["Python","Playwright","pytest"]},
+  {group:"tools", n:"05", t:"Data health-check app", big:"32 s", lbl:"to check a file of 12.5 million rows (Excel stops at about 1 million)",
+   story:"Before any analysis, raw data has to be checked for errors, which is slow in Excel and impossible for very large files. I built a desktop app that checks a file in seconds and points out hidden problems, such as product codes with invisible spaces that quietly break reports.",
+   stack:["Python","DuckDB","pytest"]},
+  {group:"tools", n:"06", t:"VAT invoice automation", big:"< 2 s", lbl:"per download, instead of 30+ seconds by hand",
+   story:"Accountants downloaded VAT invoices from the tax portal by hand, one month at a time, across three invoice types. I automated the downloads and merged everything into one master spreadsheet with duplicates removed, so the records stay up to date without retyping.",
    stack:["Python","Playwright","Pandas"]},
-  {group:"tools", n:"07", t:"Meeting copilot", big:"< 15 ms", lbl:"to match a speaker's voice on a laptop CPU",
-   s:"Meeting minutes were typed and filed by hand after every call.",
-   tk:"Record, transcribe, name the speakers and file the minutes automatically.",
-   a:"Dual-channel capture, local voice embeddings in SQLite, Gemini transcription, FastAPI + PWA.",
-   r:"A dated Drive folder and formatted Google Doc for every meeting.",
+  {group:"tools", n:"07", t:"Meeting assistant", big:"100%", lbl:"of meetings saved with notes, automatically",
+   story:"Meeting notes were typed up and filed by hand after every call. I built an app that records the meeting, writes the transcript, recognises who is speaking, and saves tidy minutes to Google Drive on its own.",
    stack:["Python","FastAPI","SQLite","Gemini API"]}
 ];
 
 const STACK = [
-  ["ingest",["Playwright","GA4 exports","Excel / CSV at scale"]],
-  ["store",["Parquet","DuckDB","SQLite"]],
-  ["model",["SQL","dbt","Kimball star / galaxy","medallion layers"]],
-  ["orchestrate",["Dagster","YAML pipeline contracts"]],
-  ["serve",["HTML / JS dashboards","Cloudflare Workers","FastAPI"]],
-  ["quality",["pytest","dbt tests","Ruff","pre-commit","GitHub Actions"]]
+  ["collect",["Playwright","GA4","Excel / CSV"]],
+  ["store",["DuckDB","Parquet","SQLite"]],
+  ["organise",["SQL","dbt","star schema"]],
+  ["schedule",["Dagster"]],
+  ["share",["HTML dashboards","Cloudflare Workers","FastAPI"]],
+  ["check",["pytest","dbt tests","GitHub Actions"]]
 ];
 
 const DOMAINS = [
-  ["Supplier and online sales analytics",["01"]],
-  ["Supply chain: hub → DC → store",["02","03"]],
-  ["Last-mile delivery quality",["03"]],
+  ["Supplier and online sales",["01"]],
+  ["Supply chain: warehouse → store",["02","03"]],
+  ["Home delivery quality",["03"]],
   ["Marketplace research",["04"]],
-  ["Finance operations",["06"]],
-  ["Analytics tooling",["05","07"]]
+  ["Accounting",["06"]],
+  ["Tools for analysts and teams",["05","07"]]
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -216,24 +193,24 @@ const VIEWS = {
   fact_wayne: () => `
     <p class="crumb">select * from fact_wayne</p>
     <h1>Wayne</h1>
-    <p class="lede">Data Analyst, under two years in, building the data pipelines behind retail and e-commerce operations.</p>
-    <div class="rule"><span>01</span><p>Recompute before publish<small>Every dashboard is checked against an independent calculation before it ships.</small></p></div>
-    <div class="rule"><span>02</span><p>Personal data never lands<small>Names, phones and addresses are dropped at ingestion.</small></p></div>
-    <div class="rule"><span>03</span><p>One template, many clients<small>Differences live in config, not in copied code.</small></p></div>`,
+    <p class="lede">Data Analyst, under two years in. I build the systems that collect business data, check it, and turn it into dashboards managers use every day.</p>
+    <div class="rule"><span>01</span><p>Every number is double-checked<small>Before a dashboard goes out, the key figures are recalculated a second, independent way.</small></p></div>
+    <div class="rule"><span>02</span><p>Customer privacy by default<small>Names, phone numbers and addresses are removed as soon as data comes in.</small></p></div>
+    <div class="rule"><span>03</span><p>Build once, reuse<small>One design serves many teams; only the settings change.</small></p></div>`,
   dim_projects: () => {
-    let html = `<p class="crumb">select * from dim_projects</p><h1>7 cases</h1><p class="lede">Situation, task, action, result. One line each.</p>`;
+    let html = `<p class="crumb">select * from dim_projects</p><h1>7 projects</h1><p class="lede">The problem, what I built, and what changed.</p>`;
     let g = "";
     CASES.forEach((c, i) => {
       if (c.group !== g) { g = c.group; html += `<p class="group">${esc(g)}</p>`; }
       html += `<div class="case" id="case-${c.n}">
         <button aria-expanded="false" data-i="${i}"><span class="n">${c.n}</span><span class="t">${esc(c.t)}</span><span class="big">${esc(c.big)}</span></button>
         <div class="body"><p class="lbl">${esc(c.big)} — ${esc(c.lbl)}</p>
-        <dl class="star"><dt>S</dt><dd>${esc(c.s)}</dd><dt>T</dt><dd>${esc(c.tk)}</dd><dt>A</dt><dd>${esc(c.a)}</dd><dt>R</dt><dd>${esc(c.r)}</dd></dl>
+        <p class="story">${esc(c.story)}</p>
         ${chips(c.stack)}</div></div>`;
     });
     return html;
   },
-  dim_stack: () => `<p class="crumb">select * from dim_stack</p><h1>Stack</h1><p class="lede">Grouped by where it sits in the pipeline.</p>` +
+  dim_stack: () => `<p class="crumb">select * from dim_stack</p><h1>Tools</h1><p class="lede">What the projects are built with, from collecting data to sharing the result.</p>` +
     STACK.map(([k, xs]) => `<div class="layer"><span>${k}</span>${chips(xs)}</div>`).join(""),
   dim_domain: () => `<p class="crumb">select * from dim_domain</p><h1>Domains</h1><p class="lede">Where the data comes from, and which cases touch it.</p>` +
     DOMAINS.map(([d, ns]) => `<div class="dom">${esc(d)}<span>${ns.map(n => `<a href="#dim_projects/${n}">${n}</a>`).join(" · ")}</span></div>`).join(""),

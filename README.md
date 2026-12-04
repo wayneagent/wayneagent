@@ -5,21 +5,21 @@
   </picture>
 </a>
 
-**Wayne** · Data Analyst building the data pipelines behind retail and e-commerce operations.
+**Wayne** · Data Analyst who builds the systems that turn retail and e-commerce data into dashboards managers use every day.
 
-[Open the interactive schema →](https://wayneagent.github.io/wayneagent/)
+[Open the interactive page →](https://wayneagent.github.io/wayneagent/)
 
-| | Case | Result |
+| | Project | Result |
 |--:|:--|:--|
-| 01 | [Supplier dashboards](https://wayneagent.github.io/wayneagent/#dim_projects/01) | **0** KPI variance across 271,654 orders |
-| 02 | [Supply-chain tracker](https://wayneagent.github.io/wayneagent/#dim_projects/02) | **16/16** quality checks per release |
-| 03 | [Delivery quality](https://wayneagent.github.io/wayneagent/#dim_projects/03) | **170** metrics per store, one HTML file |
-| 04 | [Marketplace research crawlers](https://wayneagent.github.io/wayneagent/#dim_projects/04) | **4** marketplaces, one snapshot format |
-| 05 | [Data Profiler](https://wayneagent.github.io/wayneagent/#dim_projects/05) | **32 s** for a 12.5M-row CSV |
-| 06 | [VAT invoice automation](https://wayneagent.github.io/wayneagent/#dim_projects/06) | **< 2 s** per batch, was 30+ s |
-| 07 | [Meeting copilot](https://wayneagent.github.io/wayneagent/#dim_projects/07) | **< 15 ms** speaker match on CPU |
+| 01 | [Supplier sales dashboards](https://wayneagent.github.io/wayneagent/#dim_projects/01) | **0** differences across 271,654 orders checked |
+| 02 | [New product rollout tracker](https://wayneagent.github.io/wayneagent/#dim_projects/02) | **900** new products followed to the store |
+| 03 | [Delivery quality](https://wayneagent.github.io/wayneagent/#dim_projects/03) | **4 levels**, from region down to each store |
+| 04 | [Marketplace research](https://wayneagent.github.io/wayneagent/#dim_projects/04) | **4** online marketplaces side by side |
+| 05 | [Data health-check app](https://wayneagent.github.io/wayneagent/#dim_projects/05) | **32 s** to check 12.5 million rows |
+| 06 | [VAT invoice automation](https://wayneagent.github.io/wayneagent/#dim_projects/06) | **< 2 s** per download, was 30+ s |
+| 07 | [Meeting assistant](https://wayneagent.github.io/wayneagent/#dim_projects/07) | **100%** of meetings filed automatically |
 
-`Python` `SQL` `DuckDB` `dbt` `Dagster` `Parquet` `Playwright`
+`Python` `SQL` `DuckDB` `dbt` `Dagster` `Playwright`
 
 <!-- contact: [LinkedIn](https://www.linkedin.com/in/REPLACE_ME) · [CV](assets/Wayne_CV.pdf) -->
 
