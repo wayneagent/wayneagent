@@ -22,12 +22,10 @@ body{padding:16px}
 .brand b{display:block;font-family:var(--head);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
 .brand span{display:block;margin-top:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 nav{display:flex;flex-direction:column}
-nav a{display:flex;gap:12px;align-items:center;padding:clamp(6px,1.25vh,10px) 18px;border-bottom:var(--thin);font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
-nav a span{font-family:var(--head);font-weight:400;font-size:15px;letter-spacing:0;color:var(--grey);width:20px}
+nav a{display:flex;gap:12px;align-items:center;padding:clamp(10px,1.8vh,13px) 18px;border-bottom:var(--thin);font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 nav a:last-child{border-bottom:0}
 nav a:hover{background:var(--soft)}
 nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
-nav a[aria-current="page"] span{color:var(--paper)}
 .side-foot{margin-top:auto;padding:14px 18px 16px;border-top:var(--rule);display:flex;flex-direction:column;gap:10px}
 .icons{display:flex;gap:8px}
 .ico{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:var(--rule);background:var(--paper);transition:transform .12s,box-shadow .12s}
@@ -185,7 +183,7 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
  .side{position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;border-right:0;border-bottom:var(--rule);background:var(--paper);overflow-x:auto;scrollbar-width:none}
  .side::-webkit-scrollbar{display:none}
  .brand{border:0;padding:10px 12px;flex:none}.brand b{font-size:20px}.brand span{display:none}
- nav{flex-direction:row}nav a{border:0;border-left:var(--thin);white-space:nowrap;padding:12px}nav a span{display:none}
+ nav{flex-direction:row}nav a{border:0;border-left:var(--thin);white-space:nowrap;padding:12px}
  .side-foot{display:none}
  .main{padding:12px 14px 24px}
  .js .page{height:auto}
@@ -228,14 +226,14 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 <aside class="side">
 <div class="brand"><b>Ngo Chon Quang</b><span>Data Analyst · Junior</span></div>
 <nav aria-label="Pages">
-<a href="#home"><span>01</span>Home</a>
-<a href="#work"><span>02</span>Work</a>
-<a href="#time"><span>03</span>Time saved</a>
-<a href="#experience"><span>04</span>Experience</a>
-<a href="#stack"><span>05</span>Tech stack</a>
-<a href="#how"><span>06</span>How I work</a>
-<a href="#about"><span>07</span>Education</a>
-<a href="#contact"><span>08</span>Contact</a>
+<a href="#home">Home</a>
+<a href="#experience">Experience</a>
+<a href="#work">Work</a>
+<a href="#time">Time saved</a>
+<a href="#stack">Tech stack</a>
+<a href="#about">Education</a>
+<a href="#how">How I work</a>
+<a href="#contact">Contact</a>
 </nav>
 <div class="side-foot">
 <a class="btn cv" data-cv href="assets/Ngo_Chon_Quang_CV.pdf" download="Ngo_Chon_Quang_CV.pdf" title="Download CV" aria-label="Download CV"><span>CV</span> ↓</a><span class="icons"><a class="ico" href="https://www.linkedin.com/in/ngo-wang-1a2267427" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><img src="assets/contact/linkedin.png" alt="" width="128" height="128"></a><a class="ico" href="https://zalo.me/0326072629" target="_blank" rel="noopener" title="Zalo 0326 072 629" aria-label="Zalo 0326 072 629"><img src="assets/contact/zalo.png" alt="" width="128" height="128"></a><a class="ico" href="mailto:ngochonquang2003@gmail.com" title="Email ngochonquang2003@gmail.com" aria-label="Email ngochonquang2003@gmail.com"><img src="assets/contact/gmail.png" alt="" width="128" height="128"></a><a class="ico" href="https://github.com/wayneagent" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><img src="assets/contact/github.png" alt="" width="128" height="128"></a></span>
@@ -251,8 +249,14 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 <div class="aboutrow"><p class="label">About me</p><p>I turn about 20 sets of business data into clear dashboards that directors use every day. I build the whole path myself: from collecting the data to training the people who use it.<span class="facts">Data Analyst · Junior · Ho Chi Minh City</span></p><div class="go"><a class="btn" href="#work">View work →</a></div></div>
 </section>
 
+<section class="page" id="experience" data-title="Experience">
+<div class="top"><span class="crumb">02 / 08 — Experience</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
+<div class="pagehead"><h2>Experience</h2><p>Where I have worked and what I built there.</p></div>
+<div class="jobs"><article class="job"><div class="logo"><img src="assets/logos/bhx.png" alt="Bách Hóa Xanh logo"></div><h3>Bách Hóa Xanh</h3><p class="role">Business Data Analyst | Data &amp; BI Automation<span class="period">Sep 2026 – Present</span></p><ul><li>Built and automated daily sales dashboards for 4 major FMCG brands: 0 errors across 271,654 orders checked.</li><li>Designed a dashboard to manage 12 data pipelines that move ~80 GB from the data marts into a star schema, ready to serve reports.</li><li>Built and automated a tracker for 740 new products, removing 4–6 hours of Excel work a week.</li><li>Wrote the specs for the AI team&#x27;s chatbot that helps the CEO follow daily revenue and new, returning and loyal customers.</li><li>Tracked the KPIs of the Omni division: 4 departments, 29 people.</li><li>Studied 644,593 home deliveries and showed that missing items start in stores, not in the warehouse.</li></ul></article><article class="job"><div class="logo"><img src="assets/logos/aba.png" alt="ABA Global Trading logo"></div><h3>ABA Global Trading</h3><p class="role">Data &amp; Process Automation Analyst<span class="period">May – Aug 2026</span></p><ul><li>Built a market-analysis dashboard in Power BI for the CEO.</li><li>Built a tool that collects about 1,100 products a week from 4 online marketplaces.</li><li>Added a safety check that pauses collection when key data goes missing.</li><li>Automated daily order downloads across accounts: 2–3 hours saved every day.</li><li>Automated weekly e-invoice downloads: accountants save 1–2 days a month.</li></ul></article><article class="job"><div class="logo"><img src="assets/logos/tara.png" alt="TARA Joint Stock Company logo"></div><h3>TARA Joint Stock Company</h3><p class="role">Data Analyst<span class="period">Mar – May 2026</span></p><ul><li>Built a Power BI dashboard on sell-out numbers to spot unusual changes and find their causes.</li><li>Automated daily data cleaning in Python and SQL: about 30 minutes saved every day.</li><li>Scheduled a daily 5:00 AM job (Apache Airflow) that loads data into the data warehouse.</li></ul></article></div>
+</section>
+
 <section class="page" id="work" data-title="Work">
-<div class="top"><span class="crumb">02 / 08 — Work</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
+<div class="top"><span class="crumb">03 / 08 — Work</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
 <div class="pagehead"><h2>Work</h2><div class="ph-right"><p>7 projects. Press + to open one.</p><button type="button" class="btn line tiny" data-toggle-all>Expand all</button></div></div>
 <div class="acc">
 <details class="item" data-n="1"><summary><span class="no">01</span><span class="name"><b>Supplier sales dashboards</b><small>Bách Hóa Xanh · Featured</small></span><span class="key"><b>0</b><small>errors across 271,654 orders</small></span><span class="pm" aria-hidden="true"></span></summary><div class="body">
@@ -276,7 +280,7 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 </section>
 
 <section class="page" id="time" data-title="Time saved">
-<div class="top"><span class="crumb">03 / 08 — Time saved</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
+<div class="top"><span class="crumb">04 / 08 — Time saved</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
 <div class="pagehead"><h2>Time saved</h2><p>Hours of manual work that now run on their own, per month.</p></div>
 <div class="tbl"><table class="saved">
 <thead><tr><th>Task</th><th>Before</th><th>Saved per month</th></tr></thead>
@@ -291,12 +295,6 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 <div class="total"><b>70+ h / month</b><p>Sum of the lowest estimates at Bách Hóa Xanh and ABA Global Trading, counting 22 working days a month. TARA is not counted, so the real total is higher.</p></div>
 </section>
 
-<section class="page" id="experience" data-title="Experience">
-<div class="top"><span class="crumb">04 / 08 — Experience</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
-<div class="pagehead"><h2>Experience</h2><p>Where I have worked and what I built there.</p></div>
-<div class="jobs"><article class="job"><div class="logo"><img src="assets/logos/bhx.png" alt="Bách Hóa Xanh logo"></div><h3>Bách Hóa Xanh</h3><p class="role">Business Data Analyst | Data &amp; BI Automation<span class="period">Sep 2026 – Present</span></p><ul><li>Built and automated daily sales dashboards for 4 major FMCG brands: 0 errors across 271,654 orders checked.</li><li>Designed a dashboard to manage 12 data pipelines that move ~80 GB from the data marts into a star schema, ready to serve reports.</li><li>Built and automated a tracker for 740 new products, removing 4–6 hours of Excel work a week.</li><li>Wrote the specs for the AI team&#x27;s chatbot that helps the CEO follow daily revenue and new, returning and loyal customers.</li><li>Tracked the KPIs of the Omni division: 4 departments, 29 people.</li><li>Studied 644,593 home deliveries and showed that missing items start in stores, not in the warehouse.</li></ul></article><article class="job"><div class="logo"><img src="assets/logos/aba.png" alt="ABA Global Trading logo"></div><h3>ABA Global Trading</h3><p class="role">Data &amp; Process Automation Analyst<span class="period">May – Aug 2026</span></p><ul><li>Built a market-analysis dashboard in Power BI for the CEO.</li><li>Built a tool that collects about 1,100 products a week from 4 online marketplaces.</li><li>Added a safety check that pauses collection when key data goes missing.</li><li>Automated daily order downloads across accounts: 2–3 hours saved every day.</li><li>Automated weekly e-invoice downloads: accountants save 1–2 days a month.</li></ul></article><article class="job"><div class="logo"><img src="assets/logos/tara.png" alt="TARA Joint Stock Company logo"></div><h3>TARA Joint Stock Company</h3><p class="role">Data Analyst<span class="period">Mar – May 2026</span></p><ul><li>Built a Power BI dashboard on sell-out numbers to spot unusual changes and find their causes.</li><li>Automated daily data cleaning in Python and SQL: about 30 minutes saved every day.</li><li>Scheduled a daily 5:00 AM job (Apache Airflow) that loads data into the data warehouse.</li></ul></article></div>
-</section>
-
 <section class="page" id="stack" data-title="Tech stack">
 <div class="top"><span class="crumb">05 / 08 — Tech stack</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
 <div class="pagehead"><h2>Tech stack</h2><p>The tools I use, and what each one does for the business.</p></div>
@@ -306,17 +304,17 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 </table></div>
 </section>
 
+<section class="page" id="about" data-title="Education">
+<div class="top"><span class="crumb">06 / 08 — Education</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
+<div class="pagehead"><h2>Education</h2><p>Degree, training courses and English.</p></div>
+<ul class="edu"><li><div class="edu-logo"><img src="assets/logos/khtn.png" alt="University of Science – VNU Ho Chi Minh City logo"></div><div class="edu-when">2021 – 2025</div><div class="edu-what"><h3>University of Science – VNU Ho Chi Minh City</h3><strong>Bachelor of Engineering, Electronics and Telecommunications</strong><small>High-Quality Program · GPA 3.14 / 4.0</small></div></li><li><div class="edu-logo"><img src="assets/logos/cybersoft.png" alt="Cybersoft logo"></div><div class="edu-when">Sep 2026 – Present</div><div class="edu-what"><h3>Cybersoft</h3><strong>Data Engineering</strong><small>BigQuery, loading data, Bronze / Silver / Gold layers</small></div></li><li><div class="edu-logo"><img src="assets/logos/cybersoft.png" alt="Cybersoft logo"></div><div class="edu-when">Jul – Oct 2026</div><div class="edu-what"><h3>Cybersoft</h3><strong>Data Analyst Advanced</strong><small>SQL, Python, Power BI</small></div></li><li><div class="edu-logo"><img src="assets/logos/ielts.png" alt="IELTS Academic logo"></div><div class="edu-when">English</div><div class="edu-what"><h3>IELTS Academic</h3><strong>Overall band 5.5</strong><small>Test by IDP</small></div></li></ul>
+</section>
+
 <section class="page" id="how" data-title="How I work">
-<div class="top"><span class="crumb">06 / 08 — How I work</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
+<div class="top"><span class="crumb">07 / 08 — How I work</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
 <div class="pagehead"><h2>How I work</h2><p>Every step below is done by me.</p></div>
 <ol class="steps"><li><b>01</b><strong>Brief</strong><span>Sit with the business and agree on the question</span></li><li><b>02</b><strong>Collect</strong><span>Pull data from sales systems, websites and Excel</span></li><li><b>03</b><strong>Clean</strong><span>Fix, join and tidy it automatically</span></li><li><b>04</b><strong>Check</strong><span>Recalculate every key number a second way</span></li><li><b>05</b><strong>Dashboard</strong><span>One clear page, ready every morning</span></li><li><b>06</b><strong>Hand over</strong><span>User guide, training and support</span></li></ol>
 <ul class="principles"><li>Every number double-checked</li><li>Customer privacy by default</li><li>Build once, reuse everywhere</li></ul>
-</section>
-
-<section class="page" id="about" data-title="Education">
-<div class="top"><span class="crumb">07 / 08 — Education</span><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
-<div class="pagehead"><h2>Education</h2><p>Degree, training courses and English.</p></div>
-<ul class="edu"><li><div class="edu-logo"><img src="assets/logos/khtn.png" alt="University of Science – VNU Ho Chi Minh City logo"></div><div class="edu-when">2021 – 2025</div><div class="edu-what"><h3>University of Science – VNU Ho Chi Minh City</h3><strong>Bachelor of Engineering, Electronics and Telecommunications</strong><small>High-Quality Program · GPA 3.14 / 4.0</small></div></li><li><div class="edu-logo"><img src="assets/logos/cybersoft.png" alt="Cybersoft logo"></div><div class="edu-when">Sep 2026 – Present</div><div class="edu-what"><h3>Cybersoft</h3><strong>Data Engineering</strong><small>BigQuery, loading data, Bronze / Silver / Gold layers</small></div></li><li><div class="edu-logo"><img src="assets/logos/cybersoft.png" alt="Cybersoft logo"></div><div class="edu-when">Jul – Oct 2026</div><div class="edu-what"><h3>Cybersoft</h3><strong>Data Analyst Advanced</strong><small>SQL, Python, Power BI</small></div></li><li><div class="edu-logo"><img src="assets/logos/ielts.png" alt="IELTS Academic logo"></div><div class="edu-when">English</div><div class="edu-what"><h3>IELTS Academic</h3><strong>Overall band 5.5</strong><small>Test by IDP</small></div></li></ul>
 </section>
 
 <section class="page" id="contact" data-title="Contact">
