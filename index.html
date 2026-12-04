@@ -31,6 +31,10 @@ nav a[aria-current="page"]{background:var(--g);border-color:var(--ink);box-shado
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border:var(--b);border-radius:12px;background:var(--w);box-shadow:var(--sh2);padding:9px 16px;cursor:pointer;font:inherit;font-weight:800;color:var(--ink);transition:transform .12s,box-shadow .12s}
 .btn:hover,.kpi:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .btn.g{background:var(--g)}
+.btn.y{background:var(--y)}
+.contact .btn.y{background:var(--w)}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.btn.ico{padding:9px 0}
 .btn i{font-size:19px}
 .main{min-width:0;min-height:0;display:flex;flex-direction:column}
 .page{display:flex;flex-direction:column;gap:clamp(10px,1.9vh,20px);min-height:0}
@@ -195,7 +199,7 @@ tbody tr:hover{background:#F3F8F4}
 <a href="#contact"><span class="k">07</span>Contact</a>
 </nav>
 <div class="side-foot">
-<a class="btn" href="https://github.com/wayneagent" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a>
+<div class="icons"><a class="btn ico g" href="https://www.linkedin.com/in/ngo-wang-1a2267427" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></a><a class="btn ico y" href="https://zalo.me/0326072629" target="_blank" rel="noopener" aria-label="Zalo 0326 072 629"><i class="ti ti-message-circle" aria-hidden="true"></i></a><a class="btn ico" href="https://github.com/wayneagent" target="_blank" rel="noopener" aria-label="GitHub"><i class="ti ti-brand-github" aria-hidden="true"></i></a></div>
 <small>Tip: use ← → to change page</small>
 </div>
 </aside>
@@ -298,7 +302,7 @@ tbody tr:hover{background:#F3F8F4}
 <div class="panel contact">
 <h3>Let's talk</h3>
 <p>Open to Analytics Engineer and data roles. I take a business question all the way to a dashboard people use every day.</p>
-<div class="cta"><a class="btn" href="https://github.com/wayneagent" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a></div>
+<div class="cta"><a class="btn g" href="https://www.linkedin.com/in/ngo-wang-1a2267427" target="_blank" rel="noopener"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a><a class="btn y" href="https://zalo.me/0326072629" target="_blank" rel="noopener"><i class="ti ti-message-circle" aria-hidden="true"></i>Zalo · 0326 072 629</a><a class="btn" href="https://github.com/wayneagent" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a></div>
 <p class="note">Project code is private · company and brand names are anonymised</p>
 </div>
 </section>
