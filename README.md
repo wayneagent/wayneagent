@@ -1,4 +1,4 @@
-<a href="https://wayneagent.github.io/wayneagent/"><img src="assets/readme/home.svg" width="860" alt="Ngo Chon Quang, Data Analyst, Ho Chi Minh City. From ~20 data marts to the director's dashboard."></a>
+<a href="https://wayneagent.github.io/wayneagent/"><img src="assets/readme/home.svg" width="860" alt="Ngo Chon Quang, Data Analyst, Ho Chi Minh City. From ~20 data marts to the director's dashboard"></a>
 
 <p>
 <a href="https://wayneagent.github.io/wayneagent/"><img src="assets/readme/btn-portfolio.svg" height="44" alt="Open the portfolio"></a>
