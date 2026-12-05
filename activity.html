@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activity · Ngo Chon Quang</title>
+<meta name="description" content="Ngo Chon Quang: commits per day across 11 repositories.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F6F4;--ink:#0E0E0E;--grey:#5A5A5A;--soft:#D6D6D3;--hair:#CFCFCA;--rule:2px solid var(--ink);
+--head:Anton,Impact,"Arial Narrow",sans-serif;--body:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#ECECEA;color:var(--ink);font-family:var(--body)}
+body{padding:16px}
+.frame{max-width:1180px;margin:0 auto;background:var(--paper);border:var(--rule);padding:clamp(16px,3vw,32px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:var(--rule);padding-bottom:12px;
+font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.top a{color:var(--ink);text-decoration:none;border:var(--rule);padding:8px 12px}
+.top a:hover,.top a:focus-visible{background:var(--ink);color:var(--paper)}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(40px,7vw,72px);line-height:.95;margin:14px 0 6px;text-transform:uppercase}
+.sub{margin:0 0 16px;color:var(--grey);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:var(--rule);border-bottom:var(--rule)}
+.kpi{padding:12px 14px;border-left:1px solid var(--ink)}
+.kpi:first-child{border-left:0}
+.kpi b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1}
+.kpi span{font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:18px 0 8px}
+.seg{display:inline-flex;border:var(--rule)}
+.seg button,.tbl-btn{font:800 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;
+background:var(--paper);color:var(--ink);border:0;cursor:pointer}
+.seg button+button{border-left:var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tbl-btn{border:var(--rule)}
+.seg button:focus-visible,.tbl-btn:focus-visible,.chart:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{position:relative}
+.chart{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart text{font-family:var(--body);font-size:11px;fill:var(--grey)}
+.chart .end{font-family:var(--head);font-size:20px;fill:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--paper);border:var(--rule);padding:10px 12px;min-width:240px;max-width:300px;
+font-size:12px;line-height:1.45;opacity:0;transform:translate(-50%,-100%);transition:opacity .08s}
+.tip.on{opacity:1}
+.tip strong{display:block;font-family:var(--head);font-weight:400;font-size:24px;line-height:1.05}
+.tip .d{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px;color:var(--grey);margin-bottom:4px}
+.tip ul{list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px solid var(--hair)}
+.tip li{display:flex;justify-content:space-between;gap:12px}
+.note{margin:10px 0 0;font-size:12px;color:var(--grey)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--hair)}
+th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;border-bottom:var(--rule)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+th.n{text-align:right}
+[hidden]{display:none!important}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){border-left:0;border-top:1px solid var(--ink)}
+.kpi:nth-child(4){border-top:1px solid var(--ink)}}
+</style>
+</head>
+<body>
+<main class="frame">
+<div class="top"><span>Ngo Chon Quang · GitHub activity</span><a href="https://wayneagent.github.io/wayneagent/">Portfolio →</a></div>
+<h1>Activity</h1>
+<p class="sub">Commits across my repositories. Most of them are private, so only the counts are shown. Updated 5 Dec 2026.</p>
+<div class="kpis"><div class="kpi"><b>193</b><span>commits since 17 Sep 2026</span></div><div class="kpi"><b>14</b><span>days with commits</span></div><div class="kpi"><b>11</b><span>repositories, most of them private</span></div><div class="kpi"><b>37</b><span>commits on the busiest day, 30 Nov 2026</span></div></div>
+<div class="controls">
+<div class="seg" role="group" aria-label="Chart view">
+<button type="button" data-view="total" aria-pressed="true">Total so far</button>
+<button type="button" data-view="week" aria-pressed="false">Per week</button>
+<button type="button" data-view="day" aria-pressed="false">Per day</button>
+</div>
+<button type="button" class="tbl-btn">Show table</button>
+</div>
+<div class="wrap"><svg class="chart" role="img" aria-label="Commits over time. Use the arrow keys to move through the days, or open the table."></svg><div class="tip" role="status" aria-live="polite"></div></div>
+<p class="note">Hover or tap the chart for the day's commits and the projects they went into.</p>
+<div id="table" hidden></div>
+</main>
+<script id="data" type="application/json">{"days": [{"date": "2026-09-17", "n": 1, "total": 1, "projects": {"Marketplace research": 1}}, {"date": "2026-09-18", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-19", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-20", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-21", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-22", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-23", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-24", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-25", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-26", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-27", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-28", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-29", "n": 0, "total": 1, "projects": {}}, {"date": "2026-09-30", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-01", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-02", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-03", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-04", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-05", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-06", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-07", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-08", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-09", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-10", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-11", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-12", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-13", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-14", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-15", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-16", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-17", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-18", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-19", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-20", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-21", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-22", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-23", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-24", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-25", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-26", "n": 0, "total": 1, "projects": {}}, {"date": "2026-10-27", "n": 26, "total": 27, "projects": {"Marketplace research": 20, "Invoice automation": 6}}, {"date": "2026-10-28", "n": 0, "total": 27, "projects": {}}, {"date": "2026-10-29", "n": 4, "total": 31, "projects": {"Marketplace research": 4}}, {"date": "2026-10-30", "n": 0, "total": 31, "projects": {}}, {"date": "2026-10-31", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-01", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-02", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-03", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-04", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-05", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-06", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-07", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-08", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-09", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-10", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-11", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-12", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-13", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-14", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-15", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-16", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-17", "n": 0, "total": 31, "projects": {}}, {"date": "2026-11-18", "n": 27, "total": 58, "projects": {"Meeting recorder": 27}}, {"date": "2026-11-19", "n": 11, "total": 69, "projects": {"Meeting recorder": 11}}, {"date": "2026-11-20", "n": 0, "total": 69, "projects": {}}, {"date": "2026-11-21", "n": 0, "total": 69, "projects": {}}, {"date": "2026-11-22", "n": 0, "total": 69, "projects": {}}, {"date": "2026-11-23", "n": 1, "total": 70, "projects": {"Meeting recorder": 1}}, {"date": "2026-11-24", "n": 0, "total": 70, "projects": {}}, {"date": "2026-11-25", "n": 0, "total": 70, "projects": {}}, {"date": "2026-11-26", "n": 0, "total": 70, "projects": {}}, {"date": "2026-11-27", "n": 1, "total": 71, "projects": {"Supplier sales dashboards": 1}}, {"date": "2026-11-28", "n": 15, "total": 86, "projects": {"Supplier sales dashboards": 15}}, {"date": "2026-11-29", "n": 6, "total": 92, "projects": {"Supplier sales dashboards": 3, "Meeting recorder": 3}}, {"date": "2026-11-30", "n": 37, "total": 129, "projects": {"New product rollout tracker": 20, "Supplier sales dashboards": 9, "Data health-check app": 7, "Delivery quality dashboards": 1}}, {"date": "2026-12-01", "n": 30, "total": 159, "projects": {"Meeting recorder": 16, "New product rollout tracker": 6, "Supplier sales dashboards": 3, "Data health-check app": 3, "Delivery quality dashboards": 2}}, {"date": "2026-12-02", "n": 16, "total": 175, "projects": {"Supplier sales dashboards": 10, "New product rollout tracker": 3, "Meeting recorder": 3}}, {"date": "2026-12-03", "n": 4, "total": 179, "projects": {"Data health-check app": 3, "Meeting recorder": 1}}, {"date": "2026-12-04", "n": 14, "total": 193, "projects": {"Delivery quality dashboards": 4, "Supplier sales dashboards": 3, "New product rollout tracker": 3, "Meeting recorder": 3, "Data health-check app": 1}}, {"date": "2026-12-05", "n": 0, "total": 193, "projects": {}}], "repos": 11, "total": 193, "active": 14, "busiest": {"date": "2026-11-30", "n": 37, "total": 129, "projects": {"New product rollout tracker": 20, "Supplier sales dashboards": 9, "Data health-check app": 7, "Delivery quality dashboards": 1}}, "start": "2026-09-17", "today": "2026-12-05"}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const svg = document.querySelector('.chart'), tip = document.querySelector('.tip'), wrap = document.querySelector('.wrap');
+const tableBox = document.getElementById('table'), tblBtn = document.querySelector('.tbl-btn');
+const NS = 'http://www.w3.org/2000/svg';
+let view = 'total', focusIdx = DATA.days.length - 1;
+const fmt = iso => { const d = new Date(iso + 'T00:00:00'); return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}); };
+const short = iso => { const d = new Date(iso + 'T00:00:00'); return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}); };
+function el(name, attrs, parent) { const n = document.createElementNS(NS, name); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function weeks() {
+  const out = [];
+  DATA.days.forEach(d => {
+    const dt = new Date(d.date + 'T00:00:00'), wd = (dt.getDay() + 6) % 7;
+    const mon = new Date(dt); mon.setDate(dt.getDate() - wd);
+    const key = mon.toISOString().slice(0, 10);
+    let w = out[out.length - 1];
+    if (!w || w.date !== key) { w = {date: key, end: d.date, n: 0, projects: {}}; out.push(w); }
+    w.end = d.date; w.n += d.n;
+    for (const p in d.projects) w.projects[p] = (w.projects[p] || 0) + d.projects[p];
+  });
+  return out;
+}
+function niceScale(v) { const steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500]; const s = steps.find(x => v / x <= 5) || 1000; return {max: Math.max(s, Math.ceil(v / s) * s), step: s}; }
+function frame(items, valueOf, bars) {
+  const W = Math.max(320, wrap.clientWidth), H = Math.round(Math.min(420, Math.max(240, W * 0.42)));
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+  const m = {l: 44, r: 56, t: 24, b: 34}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const {max, step} = niceScale(Math.max(...items.map(valueOf), 1));
+  for (let v = 0; v <= max; v += step) {
+    const y = m.t + ih - v / max * ih;
+    el('line', {x1: m.l, x2: m.l + iw, y1: y, y2: y, stroke: v ? '#D6D6D3' : '#0E0E0E', 'stroke-width': 1}, svg);
+    el('text', {x: m.l - 8, y: y + 4, 'text-anchor': 'end'}, svg).textContent = Math.round(v).toLocaleString('en-US');
+  }
+  let lastMonth = '';
+  items.forEach((it, i) => {
+    const mo = it.date.slice(0, 7);
+    if (mo !== lastMonth) {
+      lastMonth = mo;
+      const x = bars ? m.l + iw / items.length * (i + .5) : m.l + (items.length === 1 ? iw / 2 : i / (items.length - 1) * iw);
+      const t = el('text', {x, y: H - 10, 'text-anchor': bars ? 'start' : 'middle'}, svg);
+      t.textContent = new Date(it.date + 'T00:00:00').toLocaleDateString('en-US', {month: 'short'}).toUpperCase();
+    }
+  });
+  return {W, H, m, iw, ih, max};
+}
+function showTip(x, y, title, value, label, projects) {
+  tip.replaceChildren();
+  const d = document.createElement('div'); d.className = 'd'; d.textContent = title; tip.appendChild(d);
+  const s = document.createElement('strong'); s.textContent = value; tip.appendChild(s);
+  const l = document.createElement('div'); l.textContent = label; tip.appendChild(l);
+  const names = Object.keys(projects || {});
+  if (names.length) {
+    const ul = document.createElement('ul');
+    names.forEach(p => { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = p;
+      const b = document.createElement('b'); b.textContent = projects[p]; li.append(a, b); ul.appendChild(li); });
+    tip.appendChild(ul);
+  }
+  const box = wrap.getBoundingClientRect(), half = tip.offsetWidth / 2 + 4, h = tip.offsetHeight;
+  tip.style.left = Math.min(box.width - half, Math.max(half, x)) + 'px';
+  const below = y - 14 - h < 0;
+  tip.style.top = (below ? y + 16 : y - 14) + 'px';
+  tip.style.transform = below ? 'translate(-50%,0)' : 'translate(-50%,-100%)';
+  tip.classList.add('on');
+}
+function hideTip() { tip.classList.remove('on'); }
+function scaleX(f) { const k = wrap.clientWidth / f.W; return k; }
+function drawTotal() {
+  const days = DATA.days, f = frame(days, d => d.total), {m, iw, ih, max} = f;
+  const X = i => m.l + (days.length === 1 ? iw / 2 : i / (days.length - 1) * iw), Y = v => m.t + ih - v / max * ih;
+  const pts = days.map((d, i) => `${X(i).toFixed(1)},${Y(d.total).toFixed(1)}`);
+  el('path', {d: `M${X(0)},${Y(0)} L${pts.join(' L')} L${X(days.length - 1)},${Y(0)} Z`, fill: '#0E0E0E', 'fill-opacity': .1}, svg);
+  el('path', {d: `M${pts.join(' L')}`, fill: 'none', stroke: '#0E0E0E', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+  const last = days[days.length - 1];
+  el('circle', {cx: X(days.length - 1), cy: Y(last.total), r: 5, fill: '#0E0E0E', stroke: '#F6F6F4', 'stroke-width': 2}, svg);
+  el('text', {x: X(days.length - 1) + 10, y: Y(last.total) + 7, class: 'end'}, svg).textContent = last.total;
+  const cross = el('line', {y1: m.t, y2: m.t + ih, stroke: '#0E0E0E', 'stroke-width': 1, opacity: 0}, svg);
+  const dot = el('circle', {r: 5, fill: '#0E0E0E', stroke: '#F6F6F4', 'stroke-width': 2, opacity: 0}, svg);
+  const hit = el('rect', {x: m.l, y: m.t, width: iw, height: ih, fill: 'transparent'}, svg);
+  const at = i => {
+    i = Math.max(0, Math.min(days.length - 1, i)); focusIdx = i;
+    const d = days[i], k = scaleX(f);
+    cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('opacity', 1);
+    dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(d.total)); dot.setAttribute('opacity', 1);
+    showTip(X(i) * k, Y(d.total) * k, fmt(d.date), `${d.total} commits so far`, d.n ? `${d.n} that day` : 'No commits that day', d.projects);
+  };
+  const move = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / scaleX(f);
+    at(Math.round((x - m.l) / iw * (days.length - 1))); };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); hideTip(); });
+  svg.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); at(focusIdx + (e.key === 'ArrowRight' ? 1 : -1)); } };
+  svg.onfocus = () => at(focusIdx); svg.onblur = () => { hideTip(); cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); };
+}
+function drawBars(items, label) {
+  const f = frame(items, d => d.n, true), {m, iw, ih, max} = f, band = iw / items.length, bw = Math.max(2, Math.min(24, band - 2));
+  items.forEach((d, i) => {
+    const cx = m.l + band * (i + .5), h = d.n / max * ih, y = m.t + ih - h;
+    if (d.n) {
+      const r = Math.min(4, bw / 2, h);
+      el('path', {d: `M${cx - bw / 2},${m.t + ih} V${y + r} Q${cx - bw / 2},${y} ${cx - bw / 2 + r},${y} H${cx + bw / 2 - r} Q${cx + bw / 2},${y} ${cx + bw / 2},${y + r} V${m.t + ih} Z`, fill: '#0E0E0E'}, svg);
+    }
+    const hit = el('rect', {x: cx - band / 2, y: m.t, width: band, height: ih, fill: 'transparent', tabindex: d.n ? 0 : -1}, svg);
+    const title = label === 'week' ? `Week of ${short(d.date)}` : fmt(d.date);
+    const show = () => { const k = scaleX(f); showTip(cx * k, Math.min(y, m.t + ih - 4) * k, title, `${d.n} commit${d.n === 1 ? '' : 's'}`, label === 'week' ? `${short(d.date)} – ${short(d.end)}` : '', d.projects); };
+    hit.addEventListener('pointerenter', show); hit.addEventListener('pointerdown', show); hit.addEventListener('focus', show);
+    hit.addEventListener('pointerleave', hideTip); hit.addEventListener('blur', hideTip);
+  });
+  svg.onkeydown = null; svg.onfocus = null; svg.onblur = null;
+}
+function table() {
+  const rows = view === 'week' ? weeks() : DATA.days.filter(d => view === 'day' ? d.n : true);
+  const t = document.createElement('table'), head = t.createTHead().insertRow();
+  [['Date', ''], [view === 'total' ? 'Total so far' : 'Commits', 'n'], ['Projects', '']].forEach(([h, c]) => { const th = document.createElement('th'); th.textContent = h; if (c) th.className = c; head.appendChild(th); });
+  const body = t.createTBody();
+  rows.forEach(d => { const r = body.insertRow();
+    r.insertCell().textContent = view === 'week' ? `Week of ${short(d.date)}` : fmt(d.date);
+    const c = r.insertCell(); c.className = 'n'; c.textContent = view === 'total' ? d.total : d.n;
+    r.insertCell().textContent = Object.entries(d.projects).map(([p, n]) => `${p} (${n})`).join(', '); });
+  tableBox.replaceChildren(t);
+}
+function render() {
+  hideTip();
+  if (view === 'total') { drawTotal(); svg.setAttribute('tabindex', 0); }
+  else { drawBars(view === 'week' ? weeks() : DATA.days, view); svg.removeAttribute('tabindex'); }
+  if (!tableBox.hidden) table();
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  view = b.dataset.view; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+tblBtn.addEventListener('click', () => { tableBox.hidden = !tableBox.hidden; tblBtn.textContent = tableBox.hidden ? 'Show table' : 'Hide table'; if (!tableBox.hidden) table(); });
+addEventListener('resize', () => { clearTimeout(window._r); window._r = setTimeout(render, 120); });
+render();
+</script>
+</body>
+</html>
