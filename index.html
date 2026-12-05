@@ -51,6 +51,7 @@ nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
 h1,h2,h3{font-family:var(--head);font-weight:400;text-transform:uppercase;margin:0;line-height:.95;letter-spacing:.005em}
 .hero{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2.2vh,24px)}
 .hero h1{font-size:clamp(26px,4.8vh,58px);text-align:center;text-wrap:balance}
+@media (min-width:821px){.js .hero h1{white-space:nowrap}}
 .flow{display:block;flex:1 1 auto;min-height:0;width:100%;height:100%;max-height:400px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:var(--rule);border-bottom:var(--rule);flex:none}
 .kpi{padding:clamp(8px,1.4vh,14px) 14px;border-right:var(--thin)}
@@ -176,15 +177,18 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 .edu-what h3{font-size:clamp(20px,3.6vh,32px)}
 .edu-what strong{display:block;margin-top:4px;font-size:var(--fs)}
 .edu-what small{display:block;margin-top:2px;font-size:clamp(11.5px,1.6vh,13.5px);color:var(--grey)}
-.contact{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(22px,3vw,52px);align-items:stretch}
+.contact{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(8px,1.6vh,16px) clamp(22px,3vw,52px);align-items:stretch}
 .c-left{align-self:center}
+.contact{grid-template-rows:minmax(0,1fr) auto}
+.contact .wish{grid-column:1/-1;max-width:none;margin:0;overflow:hidden;text-align:center;font-family:var(--head);font-size:clamp(18px,3vh,30px);line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
 .c-left{display:flex;flex-direction:column;gap:clamp(14px,3vh,28px);min-width:0}
 .contact h2{font-size:clamp(56px,14vh,150px)}
 .letter{height:100%;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:0}
 .lt-body{overflow-y:auto;min-height:0}
 .contact .letter p{max-width:none;font-size:clamp(12.5px,1.8vh,17.5px);line-height:1.62;margin:0 0 .8em;text-align:justify}
 @media (min-height:700px) and (min-width:821px){.contact .letter p{line-height:1.72;margin-bottom:.85em}}
-@media (min-height:740px) and (min-width:821px){.contact .letter p{line-height:1.78;margin-bottom:.9em}}
+@media (min-height:740px) and (min-width:821px){.contact .letter p{line-height:1.74;margin-bottom:.9em}}
+@media (max-height:650px) and (min-width:821px){.contact .letter p{line-height:1.54;margin-bottom:.7em}}
 @media (min-height:900px) and (min-width:821px){.contact .letter p{line-height:1.85;margin-bottom:1em}}
 .contact .letter p b{font-weight:800}
 .contact .letter p:last-child{margin-bottom:0}
@@ -236,7 +240,7 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
  .steps{grid-template-columns:1fr 1fr}.steps span{min-height:0}.steps li{border-right:var(--thin)!important;border-bottom:var(--thin)!important}.steps li:nth-child(2n){border-right:0!important}
  .principles{grid-template-columns:1fr}.principles li{border-right:0;border-bottom:1px solid var(--paper)}
  .contact h2{font-size:clamp(40px,min(13vw,14svh),64px)}
- .contact{grid-template-columns:1fr;gap:28px}
+ .contact{grid-template-columns:1fr;grid-template-rows:none;gap:28px}.contact .wish{font-size:22px}
  .letter{max-height:none}
  .total{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}
  .total b{font-size:clamp(30px,9vw,40px)}
@@ -336,7 +340,7 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 <section class="page" id="how" data-title="How I work">
 <div class="top" aria-label="How I work"><div class="pager"><button type="button" data-go="prev" aria-label="Previous page">←</button><button type="button" data-go="next" aria-label="Next page">→</button></div></div>
 <div class="pagehead"><h2>How I work</h2></div>
-<ol class="steps"><li><b>01</b><strong>Take the request</strong><span>A request comes in from my manager or a teammate in the division.</span></li><li><b>02</b><strong>Find the real need</strong><span>I interview stakeholders to learn what they really need.</span></li><li><b>03</b><strong>Get the data</strong><span>I pull data from scattered data marts and keep what answers the question.</span></li><li><b>04</b><strong>Model the data</strong><span>I join the data marts with the files stakeholders send into one model.</span></li><li><b>05</b><strong>Build the dashboard</strong><span>I show the data from several angles on one clear page.</span></li><li><b>06</b><strong>Find insights</strong><span>I find the causes behind the numbers and propose actions.</span></li><li><b>07</b><strong>Test with users</strong><span>Stakeholders try it in user acceptance testing (UAT), and I adjust it until it fits.</span></li><li><b>08</b><strong>Grow from feedback</strong><span>I ask for feedback after launch and use it to get better.</span></li></ol>
+<ol class="steps"><li><b>01</b><strong>Take the request</strong><span>A request comes in from my manager or a teammate in the division.</span></li><li><b>02</b><strong>Find the real need</strong><span>I interview stakeholders to learn what they really need.</span></li><li><b>03</b><strong>Get the data</strong><span>I pull data from scattered data marts and keep what answers the question.</span></li><li><b>04</b><strong>Model the data</strong><span>I join the data marts with the files stakeholders send into one model.</span></li><li><b>05</b><strong>Build the dashboard</strong><span>I show the data from several angles on one clear page.</span></li><li><b>06</b><strong>Find insights</strong><span>I find the causes behind the numbers and propose actions.</span></li><li><b>07</b><strong>Test with users</strong><span>Stakeholders try it, and I adjust it until it fits their work.</span></li><li><b>08</b><strong>Grow from feedback</strong><span>I ask for feedback after launch and use it to get better.</span></li></ol>
 <ul class="principles"><li>Every number double-checked</li><li>Customer privacy by default</li><li>Build once, reuse everywhere</li></ul>
 </section>
 
@@ -349,7 +353,8 @@ td li b{background:var(--ink);color:var(--paper);padding:0 4px}
 <div class="btns"><a class="btn cv" data-cv href="assets/Ngo_Chon_Quang_CV.pdf" download="Ngo_Chon_Quang_CV.pdf" title="Download CV" aria-label="Download CV"><span>CV</span> ↓</a><span class="icons"><a class="ico" href="https://www.linkedin.com/in/ngo-wang-1a2267427" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><img src="assets/contact/linkedin.png" alt="" width="128" height="128"></a><a class="ico" href="https://zalo.me/0326072629" target="_blank" rel="noopener" title="Zalo 0326 072 629" aria-label="Zalo 0326 072 629"><img src="assets/contact/zalo.png" alt="" width="128" height="128"></a><a class="ico" href="mailto:ngochonquang2003@gmail.com" title="Email ngochonquang2003@gmail.com" aria-label="Email ngochonquang2003@gmail.com"><img src="assets/contact/gmail.png" alt="" width="128" height="128"></a><a class="ico" href="https://github.com/wayneagent" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><img src="assets/contact/github.png" alt="" width="128" height="128"></a></span></div>
 <p class="note">Supplier brand names are anonymised. Project code is private; a working demo with made-up data is public.</p>
 </div>
-<article class="letter" aria-label="Cover letter"><div class="lt-body"><p>Dear Hiring Manager,</p><p>Over the past year I have moved from cleaning data to building the systems that directors read every morning. I am applying for a Data Analyst, Data Engineer or Analytics Engineer role, and the four stages below show how I got here.</p><p><b>T3H Industrial Equipment, December 2025 to February 2026.</b> As a Data Processing Intern, I cleaned 10,000+ hand-typed rows a week in Python and lifted clean data to 98%+. A script that joins 3–5 source files cut a 2-hour XLOOKUP job to under 5 minutes.</p><p><b>TARA Joint Stock Company, March to May 2026.</b> I built a Power BI dashboard that flags unusual changes in sell-out numbers, automated the daily data cleaning in Python and SQL, and scheduled the 5:00 AM Airflow job that loads the warehouse.</p><p><b>ABA Global Trading, May to August 2026.</b> Here the work turned to automation. My tool collects about 1,100 products a week from 4 online marketplaces. Order downloads that took 2–3 hours a day now run in n8n, and accountants no longer spend 1–2 days a month downloading e-invoices.</p><p><b>Bách Hóa Xanh, September 2026 to now.</b> As a Business Data Analyst, I run daily sales dashboards for 4 major FMCG brands, with 0 errors across 271,654 orders checked, and I designed the dashboard that manages 12 data pipelines moving about 80 GB.</p><p>Before anything ships, I recalculate the key numbers a second way. Thank you for reading. I would be glad to walk you through this work in a short call.</p><p class="lt-sign">Sincerely,<b>Ngo Chon Quang</b></p></div></article>
+<article class="letter" aria-label="Cover letter"><div class="lt-body"><p>Greetings,</p><p>Over the past year I have moved from cleaning data to building the systems that directors read every morning. I am applying for a Data Analyst, Data Engineer or Analytics Engineer role, and the four stages below show how I got here.</p><p><b>T3H Industrial Equipment, December 2025 to February 2026.</b> As a Data Processing Intern, I cleaned 10,000+ hand-typed rows a week in Python and lifted clean data to 98%+. A script that joins 3–5 source files cut a 2-hour XLOOKUP job to under 5 minutes.</p><p><b>TARA Joint Stock Company, March to May 2026.</b> I built a Power BI dashboard that flags unusual changes in sell-out numbers, automated the daily data cleaning in Python and SQL, and scheduled the 5:00 AM Airflow job that loads the warehouse.</p><p><b>ABA Global Trading, May to August 2026.</b> Here the work turned to automation. My tool collects about 1,100 products a week from 4 online marketplaces. Order downloads that took 2–3 hours a day now run in n8n, and accountants no longer spend 1–2 days a month downloading e-invoices.</p><p><b>Bách Hóa Xanh, September 2026 to now.</b> As a Business Data Analyst, I run daily sales dashboards for 4 major FMCG brands, with 0 errors across 271,654 orders checked, and I designed the dashboard that manages 12 data pipelines moving about 80 GB.</p><p>Before anything ships, I recalculate the key numbers a second way. Thank you for reading. I would be glad to walk you through this work in a short call.</p><p class="lt-sign">Sincerely,<b>Ngo Chon Quang</b></p></div></article>
+<p class="wish">Don&#x27;t even know who you are, but I wish you all the best</p>
 </div>
 </section>
 
@@ -391,8 +396,10 @@ document.querySelectorAll('[data-cv]').forEach(function(a){
 });
 document.querySelectorAll('[data-toggle-all]').forEach(function(b){b.addEventListener('click',function(){var items=[].slice.call(document.querySelectorAll('.item'));var open=!items.every(function(x){return x.open;});items.forEach(function(x){x.open=open;});b.textContent=open?'Collapse all':'Expand all';});});
 document.addEventListener('toggle',function(){var b=document.querySelector('[data-toggle-all]');if(!b)return;var items=[].slice.call(document.querySelectorAll('.item'));b.textContent=items.every(function(x){return x.open;})?'Collapse all':'Expand all';},true);
-window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
-show(location.hash.slice(1));
+function fitHead(){var h=document.querySelector('.hero h1');if(!h)return;if(innerWidth<=820){h.style.fontSize='';h.style.whiteSpace='normal';return;}var w=h.clientWidth;if(!w)return;h.style.whiteSpace='nowrap';h.style.fontSize='100px';var r=w/h.scrollWidth;h.style.fontSize=Math.min(100*r*0.995,72).toFixed(2)+'px';}
+window.addEventListener('resize',fitHead);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitHead);}
+window.addEventListener('hashchange',function(){show(location.hash.slice(1));fitHead();});
+show(location.hash.slice(1));fitHead();
 })();
 </script>
 </body>
