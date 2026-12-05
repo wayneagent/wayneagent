@@ -1,35 +1,20 @@
-<a href="https://wayneagent.github.io/wayneagent/"><img src="assets/banner.svg" alt="Ngo Chon Quang, Data Analyst. From ~20 data marts to the director's dashboard." width="760"></a>
+<a href="https://wayneagent.github.io/wayneagent/"><img src="assets/readme/home.svg" width="860" alt="Ngo Chon Quang, Data Analyst, Ho Chi Minh City. From ~20 data marts to the director's dashboard."></a>
 
-**Ngo Chon Quang** · Data Analyst · Ho Chi Minh City
+<p>
+<a href="assets/Ngo_Chon_Quang_CV.pdf"><img src="assets/readme/btn-cv.svg" height="44" alt="Download CV"></a>
+<a href="https://wayneagent.github.io/wayneagent/"><img src="assets/readme/btn-portfolio.svg" height="44" alt="Open the portfolio"></a>
+<a href="https://www.linkedin.com/in/ngo-wang-1a2267427"><img src="assets/readme/btn-linkedin.svg" height="44" alt="LinkedIn"></a>
+<a href="https://zalo.me/0326072629"><img src="assets/readme/btn-zalo.svg" height="44" alt="Zalo 0326 072 629"></a>
+<a href="mailto:ngochonquang2003@gmail.com"><img src="assets/readme/btn-gmail.svg" height="44" alt="Email ngochonquang2003@gmail.com"></a>
+<a href="https://github.com/wayneagent"><img src="assets/readme/btn-github.svg" height="44" alt="GitHub"></a>
+</p>
 
-I turn about 20 sets of business data into clear dashboards that directors use every day. I build the whole path myself: from collecting the data to training the people who use it.
+<a href="https://wayneagent.github.io/wayneagent/#experience"><img src="assets/readme/experience.svg" width="860" alt="Experience: Bách Hóa Xanh, ABA Global Trading, TARA Joint Stock Company"></a>
 
-**[Open the portfolio →](https://wayneagent.github.io/wayneagent/)** · **[Download CV](assets/Ngo_Chon_Quang_CV.pdf)**
+<a href="https://wayneagent.github.io/wayneagent/#work"><img src="assets/readme/work.svg" width="860" alt="Work: 7 projects with their key result"></a>
 
-### Experience
+<a href="https://wayneagent.github.io/wayneagent/#time"><img src="assets/readme/time.svg" width="860" alt="Time saved: 70+ h / month"></a>
 
-| Company | Role | Period |
-|:--|:--|:--|
-| Bách Hóa Xanh | Business Data Analyst \| Data & BI Automation | Sep 2026 – Present |
-| ABA Global Trading | Data & Process Automation Analyst | May – Aug 2026 |
-| TARA Joint Stock Company | Data Analyst | Mar – May 2026 |
+<a href="https://wayneagent.github.io/wayneagent/#stack"><img src="assets/readme/stack.svg" width="860" alt="Tech stack: the tools I use and what each one does"></a>
 
-### Work
-
-| Project | Company | Result |
-|:--|:--|:--|
-| [Supplier sales dashboards](https://wayneagent.github.io/wayneagent/#work/1) | Bách Hóa Xanh | ~1 day of manual reporting saved every month · 0 errors across 271,654 orders checked |
-| [New product rollout tracker](https://wayneagent.github.io/wayneagent/#work/2) | Bách Hóa Xanh | 4–6 h of Excel work removed every week · 740 products tracked every morning |
-| [Delivery quality](https://wayneagent.github.io/wayneagent/#work/3) | Bách Hóa Xanh | Studied 644,593 home deliveries: 9.7% arrived short · The warehouse shipped 96.2% in full, so the problem starts in stores |
-| [Marketplace research](https://wayneagent.github.io/wayneagent/#work/4) | ABA Global Trading | About 1,100 products collected every week · Collection pauses itself if key data goes missing |
-| [Daily order downloads](https://wayneagent.github.io/wayneagent/#work/5) | ABA Global Trading | Fully automatic with n8n · 2–3 hours saved every day |
-| [Invoice matching](https://wayneagent.github.io/wayneagent/#work/6) | ABA Global Trading | Automatic weekly downloads in Python · 1–2 days saved every month |
-| [Data health-check app](https://wayneagent.github.io/wayneagent/#work/7) | Personal project | 12.5 million rows checked in 32 seconds |
-
-**Sample build:** [working demo of the supplier dashboards](https://wayneagent.github.io/wayneagent/demo/) (made-up data)
-
-`Python` `SQL` `Power BI` `dbt` `DuckDB` `Airflow` `n8n`
-
-**Contact:** [LinkedIn](https://www.linkedin.com/in/ngo-wang-1a2267427) · [Zalo 0326 072 629](https://zalo.me/0326072629) · [ngochonquang2003@gmail.com](mailto:ngochonquang2003@gmail.com)
-
-<sub>Supplier brand names are anonymised. Project code is private. Tool icons: Simple Icons (CC0), Tabler Icons (MIT), Devicon (MIT).</sub>
+<sub>I turn about 20 sets of business data into clear dashboards that directors use every day. I build the whole path myself: from collecting the data to training the people who use it. Supplier brand names are anonymised. Project code is private.</sub>
