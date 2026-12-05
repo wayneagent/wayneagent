@@ -1,6 +1,6 @@
 <a href="https://wayneagent.github.io/wayneagent/"><img src="assets/banner.svg" alt="Ngo Chon Quang, Data Analyst. From ~20 data marts to the director's dashboard." width="760"></a>
 
-**Ngo Chon Quang** · Data Analyst (Junior) · Ho Chi Minh City
+**Ngo Chon Quang** · Data Analyst · Ho Chi Minh City
 
 I turn about 20 sets of business data into clear dashboards that directors use every day. I build the whole path myself: from collecting the data to training the people who use it.
 
